@@ -11,6 +11,19 @@ public class Proyeccion {
     private LocalDateTime inicio;
     private LocalDateTime fin;
 
+    /**
+     * Constructor de la clase Proyeccion. Crea una nueva proyección para una
+     * película en un momento de inicio determinado. El código de la proyección
+     * se genera automáticamente y la hora de fin se calcula a partir de la
+     * duración de la película.
+     *
+     * @param pelicula Película que se proyectará.
+     *
+     * @param inicio Fecha y hora de inicio de la proyección. Inicio se
+     * introduce con el siguiente formato: {@code LocalDateTime inicio =
+     * LocalDateTime.of(año, mes, dia, hora, minuto)}. Ejemplo: {@code LocalDateTime
+     * inicio = LocalDateTime.of(2026, 3, 8, 18, 30)}
+     */
     public Proyeccion(Pelicula pelicula, LocalDateTime inicio) {
         generarCodigo();
         this.pelicula = pelicula;
