@@ -20,7 +20,7 @@ public class Pelicula {
         this.duracion = duracion;
         establecerCalificacionEdad(calificacionEdad);
         this.genero = genero;
-        setCodigo();
+        generarCodigo();
     }
 
     public String getTitulo() {
@@ -68,7 +68,7 @@ public class Pelicula {
         return codigo;
     }
 
-    private void setCodigo() {
+    private void generarCodigo() {
         this.codigo = "PL-" + contadorPeliculas;
         contadorPeliculas++;
     }
