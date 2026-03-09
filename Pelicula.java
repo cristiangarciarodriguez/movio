@@ -36,7 +36,13 @@ public class Pelicula {
     }
 
     public void setDuracion(int duracion) {
-        this.duracion = duracion;
+        if (duracion < 90) {
+            this.duracion = 90;
+        } else if (duracion > 300) {
+            this.duracion = 300;
+        } else {
+            this.duracion = duracion;
+        }
     }
 
     public int getCalificacionEdad() {
