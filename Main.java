@@ -1,0 +1,229 @@
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+
+    /**
+     * Lee un numero entero del usuario con control de errores
+     *
+     * @param mensaje Mensaje que se muestra al usuario
+     * @param sc Scanner ya creado en el main
+     * @return numero entero valido introducido por el usuario
+     */
+    public static int leerEntero(String mensaje, Scanner sc) {
+        int numero = 0;
+        boolean correcto = false;
+
+        while (!correcto) {
+            try {
+                imprimirMensaje(mensaje);
+                numero = Integer.parseInt(sc.nextLine().trim());
+                correcto = true;
+            } catch (NumberFormatException e) {
+                imprimirMensaje("Error: introduce un número entero valido");
+            }
+        }
+        return numero;
+    }
+
+    /**
+     *
+     * @param mensajeAMostrar
+     */
+    public static void imprimirMensaje(String mensajeAMostrar) {
+        System.out.println(mensajeAMostrar);
+    }
+
+    /**
+     * Lee una opcion valida de un menu
+     *
+     * @param mensaje Mensaje del menu a mostrar
+     * @param min Valor minimo permitido
+     * @param max Valor maximo permitido
+     * @param sc Scanner ya creado en el main
+     * @return opcion valida elegida por el usuario
+     */
+    public static int leerOpcionMenu(String mensaje, int min, int max, Scanner sc) {
+        int opcion;
+        boolean correcta = false;
+
+        do {
+            imprimirMensaje(mensaje);
+            opcion = leerEntero("Elige una opcion:", sc);
+
+            if (opcion >= min && opcion <= max) {
+                correcta = true;
+            } else {
+                imprimirMensaje("Error: la opcion debe estar entre " + min + " y " + max);
+            }
+        } while (!correcta);
+        return opcion;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // ======== Cine ========== //
+        Cine cine1 = new Cine("Vergeles", "Granada", "España");
+
+        // ======== Peliculas ========== //
+        Pelicula peli1 = new Pelicula("Matrix", 136, 16, "Ciencia ficción");
+        Pelicula peli2 = new Pelicula("Inception", 148, 12, "Ciencia ficción");
+        Pelicula peli3 = new Pelicula("El Señor de los Anillos", 178, 12, "Fantasía");
+        cine1.agregarPelicula(peli1);
+        cine1.agregarPelicula(peli2);
+        cine1.agregarPelicula(peli3);
+
+        // ======== Salas ========== //
+        Sala sala1 = new Sala(120);
+        Sala sala2 = new Sala(100);
+        Sala sala3 = new Sala(150);
+        cine1.agregarSala(sala1);
+        cine1.agregarSala(sala2);
+        cine1.agregarSala(sala3);
+
+        // ======== Proyecciones ========== //
+        Proyeccion proyeccion1 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 18, 0));
+        Proyeccion proyeccion2 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 19, 0)); // se solapa con la 1
+        Proyeccion proyeccion3 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 21, 0)); // no se solapa
+        sala1.aniadirProyeccion(proyeccion1);
+        sala1.aniadirProyeccion(proyeccion2);
+        sala1.aniadirProyeccion(proyeccion3);
+
+        Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
+        sala2.aniadirProyeccion(proyeccion4);
+        Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
+        sala2.aniadirProyeccion(proyeccion5);
+        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 22, 0));
+        sala3.aniadirProyeccion(proyeccion6);
+
+        // Pruebas iniciales
+        System.out.println(peli1);
+        System.out.println(proyeccion1);
+        System.out.println(sala1);
+        System.out.println(LocalDateTime.now());
+
+        // ========  M E N U   O P C I O N E S  ========== //
+        final int TODOSPUBLICOS = 0;
+        final int MAYORES_7 = 7;
+        final int MAYORES_12 = 12;
+        final int MAYORES_16 = 16;
+        final int MAYORES_18 = 18;
+
+        String codigoBuscar;
+        Pelicula peliculaEncontrada;
+        Sala salaEncontrada;
+        ArrayList<Boolean> errores = new ArrayList<>();
+        int opcionElegida;
+        String menuOpciones = """
+                ===== GESTIÓN STEMOS EN EL CINE =====
+                1. Añadir sala
+                2. Añadir película
+                3. Programar proyeccion
+                4. Consultar la disponibilidad actual de una sala
+                5. Cancelar proyección
+                6. Salir
+                """;
+        do {
+            opcionElegida = leerOpcionMenu(menuOpciones, 1, 6, scanner);
+
+            if (opcionElegida == 1) {
+                System.out.println("Introduce la capacidad de la sala que deseas añadir");
+                int capacidadSala = scanner.nextInt();
+                Sala nuevaSala = new Sala(capacidadSala);
+                if (cine1.agregarSala(nuevaSala)) {
+                    System.out.println("Sala agregada a Cine " + cine1.getNombre() + " con éxito");
+                } else {
+                    System.err.println(" Error! Sala repetida");
+                }
+                scanner.nextLine();
+
+            } else if (opcionElegida == 2) {
+                System.out.println("Introduce el titulo de la pelicula");
+                String titulo = scanner.nextLine();
+                System.out.println("Introduce la duracion en minutos (min 60, max 300");
+                int duracion = scanner.nextInt();
+                int calificacionEdad;
+                do {
+                    System.out.println("Introduce la clasificación de edad\n"
+                            + " Todos los publicos = 0\n"
+                            + " Mayores de 7 = 7\n"
+                            + " Mayores de 12 = 12\n"
+                            + " Mayores de 16 = 16\n"
+                            + " Mayores de edad = 18"
+                    );
+                    calificacionEdad = scanner.nextInt();
+                } while (calificacionEdad != TODOSPUBLICOS
+                        && calificacionEdad != MAYORES_7
+                        && calificacionEdad != MAYORES_12
+                        && calificacionEdad != MAYORES_16
+                        && calificacionEdad != MAYORES_18);
+                scanner.nextLine();
+                System.out.println("Introduce el género de la pelicula");
+                String genero = scanner.nextLine();
+
+                Pelicula nuevaPelicula = new Pelicula(titulo, duracion, calificacionEdad, genero);
+
+                if (!cine1.existePeliculaIgual(nuevaPelicula)) {
+                    cine1.agregarPelicula(nuevaPelicula);
+                    System.out.println("Pelicula agregada a Cine " + cine1.getNombre() + " con éxito");
+                } else {
+                    System.err.println(" Error! Pelicula repetida");
+                }
+            } else if (opcionElegida == 3) {
+                DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+                LocalDateTime fechaInicio = null;
+                boolean valido = false;
+
+                System.out.println("Introduce el codigo de la pelicula a programar");
+                codigoBuscar = scanner.nextLine();
+                if (cine1.buscarPeliculaCodigo(codigoBuscar) != null) {
+                    peliculaEncontrada = cine1.buscarPeliculaCodigo(codigoBuscar);
+                    do {
+                        System.out.println("Introduce fecha y hora (dd-MM-yyyy HH:mm): ");
+                        String fechaHoraInicio = scanner.nextLine();
+
+                        try {
+                            fechaInicio = LocalDateTime.parse(fechaHoraInicio, formato);
+                            valido = true;
+                        } catch (DateTimeParseException e) {
+                            System.out.println("Formato incorrecto. Introducelo de nuevo");
+                        }
+                    } while (!valido);
+
+                    System.out.println("Introduce el codigo de la sala donde añadir la proyeccion");
+                    codigoBuscar = scanner.nextLine();
+                    cine1.buscarSalaCodigo(codigoBuscar);
+                    if (cine1.buscarSalaCodigo(codigoBuscar) != null) {
+                        salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
+                        errores = cine1.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
+                        if (errores.get(0)) {
+                            System.out.println("Proyeccion añadida con exito");
+                        } else {
+                            if (!errores.get(1)) {
+                                System.err.println("Error, la proyección se solapa con otras existentes");
+                            } else if (!errores.get(2)) {
+                                System.err.println(" Error, la proyección ya está en la sala ");
+                            }
+                        }
+                    } else {
+                        System.err.println("Sala no encontrada en Cine " + cine1.getNombre());
+                    }
+                } else {
+                    System.err.println("Pelicula no encontrada en Cine " + cine1.getNombre());
+                }
+
+            } else if ((opcionElegida == 4)) {
+
+            }
+
+        } while (opcionElegida != 0);
+        System.out.println(
+                "Has salido del programa");
+
+    }
+}
