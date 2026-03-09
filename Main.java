@@ -98,8 +98,10 @@ public class Main {
         sala2.aniadirProyeccion(proyeccion4);
         Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
         sala2.aniadirProyeccion(proyeccion5);
-        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 22, 0));
+        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 9, 7, 0));
         sala3.aniadirProyeccion(proyeccion6);
+
+
 
         // Pruebas iniciales
         System.out.println(peli1);
@@ -181,6 +183,8 @@ public class Main {
 
                 System.out.println("Introduce el codigo de la pelicula a programar");
                 codigoBuscar = scanner.nextLine();
+
+                //Busco pelicula
                 if (cine1.buscarPeliculaCodigo(codigoBuscar) != null) {
                     peliculaEncontrada = cine1.buscarPeliculaCodigo(codigoBuscar);
                     do {
@@ -197,9 +201,11 @@ public class Main {
 
                     System.out.println("Introduce el codigo de la sala donde añadir la proyeccion");
                     codigoBuscar = scanner.nextLine();
-                    cine1.buscarSalaCodigo(codigoBuscar);
+
+                    //Busco sala
                     if (cine1.buscarSalaCodigo(codigoBuscar) != null) {
                         salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
+
                         errores = cine1.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
                         if (errores.get(0)) {
                             System.out.println("Proyeccion añadida con exito");
@@ -217,13 +223,27 @@ public class Main {
                     System.err.println("Pelicula no encontrada en Cine " + cine1.getNombre());
                 }
 
-            } else if ((opcionElegida == 4)) {
+            } else if (opcionElegida == 4) {
+                Proyeccion proyeccionEnCurso;
+                System.out.println("Introduce el codigo de sala para ver su disponibilidad");
+                codigoBuscar = scanner.nextLine();
+                salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
+                if (salaEncontrada != null) {
+                    proyeccionEnCurso = salaEncontrada.estaDisponible();
+                    if (proyeccionEnCurso == null) {
+                        System.out.println("Sala disponible actualmente");
+                    } else {
+                        System.err.println("Ocupada, proyeccion en curso:\n" + proyeccionEnCurso);
+                    }
+                }
+            } else if (opcionElegida == 5) {
+                System.out.println("Introduce el codigo de la proyeccion que deseas cancelar");
+                codigoBuscar = scanner.nextLine();
 
             }
-
         } while (opcionElegida != 0);
         System.out.println(
                 "Has salido del programa");
-
     }
 }
+// Opcion 5 por terminar
