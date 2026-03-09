@@ -77,25 +77,23 @@ public class Sala {
      * solapan horas. [2] --> No se puede porque la proyeccion ya está en la
      * sala
      */
-    //[0] --> Se puede añadir proyeccion. Si se añade true
-    //[1] --> No se puede porque se solapan horas. Si no se solapa true
-    //[2] --> No se puede porque la proyeccion ya está en la sala. Si no esta en la sala true
+    // [0] --> True si la proyección se ha añadido correctamente
+    // [1] --> True si no se solapan las horas
+    // [2] --> True si la proyeccion no esta repetida
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
         ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false));
 
         if (!proyecciones.contains(proyeccion)) {
             controlErrores.set(2, true);
-
             for (Proyeccion proy : proyecciones) {
-                if (!proyeccion.getInicio().isBefore(proy.getFin())
-                        || !proy.getInicio().isBefore(proyeccion.getFin())) { // no se solapan
+                // si no se solapan
+                if (!proyeccion.getInicio().isBefore(proy.getFin()) || !proy.getInicio().isBefore(proyeccion.getFin())) {
                     controlErrores.set(1, true);
                 }
             }
-            if (controlErrores.get(1)) {
+            if (!controlErrores.get(1)) {
                 proyecciones.add(proyeccion);
                 controlErrores.set(0, true);
-
             }
         }
         return controlErrores;
@@ -115,18 +113,17 @@ public class Sala {
      * Metodo que comprueba si hay alguna proyeccion en curso en este mismo
      * momento
      *
-     * @return Devuelve true si la sala esta libre o false si no hay una
-     * proyeccion en curso
+     * @return Devuleve la proyeccion que esta en curso actualmente
      */
-    public boolean estaDisponible() {
-        boolean disponible = false;
+    public Proyeccion estaDisponible() {
+        Proyeccion proyeccionEnCurso = null;
         LocalDateTime ahora = LocalDateTime.now();
         for (Proyeccion proyeccion : proyecciones) {
-            if (ahora.isBefore(proyeccion.getInicio()) || ahora.isAfter(proyeccion.getFin())) {
-                disponible = true;
+            if (ahora.isAfter(proyeccion.getInicio()) && ahora.isBefore(proyeccion.getFin())) {
+                proyeccionEnCurso = proyeccion;
             }
         }
-        return disponible;
+        return proyeccionEnCurso;
     }
 
 }
