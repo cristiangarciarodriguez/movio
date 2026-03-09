@@ -165,7 +165,6 @@ public class Cine {
             } else if (!peliculas.contains(pelicula)) {
                 errores.set(1, false);
             }
-            errores.add(false);
         }
         return errores;
     }
