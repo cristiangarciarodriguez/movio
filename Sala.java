@@ -73,22 +73,29 @@ public class Sala {
      *
      * @return Devuelve un array de booleanos para saber si se ha añadido la
      * proyeccion a la sala o si por el contrario no se ha podido, indicar el
-     * motivo.
+     * motivo. [0] --> Se puede añadir proyeccion. [1] --> No se puede porque se
+     * solapan horas. [2] --> No se puede porque la proyeccion ya está en la
+     * sala
      */
-    //[0] --> Se puede añadir proyeccion
-    //[1] --> No se puede porque se solapan horas
-    //[2] --> No se puede porque la proyeccion ya está en la sala
+    //[0] --> Se puede añadir proyeccion. Si se añade true
+    //[1] --> No se puede porque se solapan horas. Si no se solapa true
+    //[2] --> No se puede porque la proyeccion ya está en la sala. Si no esta en la sala true
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
         ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false));
 
         if (!proyecciones.contains(proyeccion)) {
             controlErrores.set(2, true);
+
             for (Proyeccion proy : proyecciones) {
                 if (!proyeccion.getInicio().isBefore(proy.getFin())
-                        || !proy.getInicio().isBefore(proyeccion.getFin())) {
-                    controlErrores.set(1, true); // no se solapan
-                    proyecciones.add(proyeccion);
+                        || !proy.getInicio().isBefore(proyeccion.getFin())) { // no se solapan
+                    controlErrores.set(1, true);
                 }
+            }
+            if (controlErrores.get(1)) {
+                proyecciones.add(proyeccion);
+                controlErrores.set(0, true);
+
             }
         }
         return controlErrores;
@@ -100,9 +107,8 @@ public class Sala {
      * @param codigo Codigo de la proyeccion que se desea cancelar
      * @return Devuelve true si se ha cancelado(eliminado) o false si no.
      */
-    public boolean cancelarProyeccion(String codigo) {
-        Proyeccion encontrada = buscarProyeccionCodigo(codigo);
-        return proyecciones.remove(encontrada);
+    public boolean cancelarProyeccion(Proyeccion proyeccion) {
+        return proyecciones.remove(proyeccion);
     }
 
     /**
@@ -112,7 +118,7 @@ public class Sala {
      * @return Devuelve true si la sala esta libre o false si no hay una
      * proyeccion en curso
      */
-    public boolean comprobarDisponibilidad() {
+    public boolean estaDisponible() {
         boolean disponible = false;
         LocalDateTime ahora = LocalDateTime.now();
         for (Proyeccion proyeccion : proyecciones) {
