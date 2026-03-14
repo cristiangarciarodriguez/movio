@@ -105,7 +105,6 @@ public class Main {
         // System.out.println(proyeccion1);
         // System.out.println(sala1);
         // System.out.println(LocalDateTime.now());
-
         // ========  M E N U   O P C I O N E S  ========== //
         final int TODOSPUBLICOS = 0;
         final int MAYORES_7 = 7;
@@ -118,17 +117,46 @@ public class Main {
         Sala salaEncontrada;
         ArrayList<Boolean> resultados = new ArrayList<>();
         int opcionElegida;
-        String menuOpciones = """
+        String menuPrincipal = """
                 ===== GESTIÓN STEMOS EN EL CINE =====
-                1. Añadir sala
-                2. Añadir película
-                3. Programar proyeccion
-                4. Consultar la disponibilidad actual de una sala
-                5. Cancelar proyección
-                6. Salir
+                1. Gestionar Cines
+                2. Gestionar Salas
+                3. Gestionar Películas
+                4. Gestionar Clientes
+                5. Salir
                 """;
+        String menuGestionCines = """
+                ===== GESTIÓN DE CINES =====
+                1. Ver detalles de un cine
+                2. Volver al menu principal
+                """;
+        String menuGestionSalas = """
+                ===== GESTIÓN DE SALAS =====
+                1. Listar salas de cine
+                2. Consultar disponibilidad de una sala
+                3. Programar pelicula en una sala
+                4. Cancelar proyección
+                5. Volver al menu principal
+                """;
+        String menuGestionPeliculas = """
+                ===== GESTIÓN DE PELÍCULAS =====
+                1. Listar peliculas
+                2. Ver detalles de una película
+                3. Ver proyecciones de una película
+                4. Volver al menu principal
+                """;
+        String menuGestionClientes = """
+                ===== GESTIÓN DE CLIENTES =====
+                1. Registrar cliente en una proyección
+                2. Cancelar asistencia
+                3. Ver lista de clientes en una proyección
+                4. Ver número total de asistentes
+                5. Registrar un cliente nuevo
+                6. Volver al menu principal
+                """;
+
         do {
-            opcionElegida = leerOpcionMenu(menuOpciones, 1, 6, scanner);
+            opcionElegida = leerOpcionMenu(menuPrincipal, 1, 6, scanner);
 
             if (opcionElegida == 1) {
                 System.out.println("Introduce la capacidad de la sala que deseas añadir");
@@ -250,4 +278,3 @@ public class Main {
                 "Has salido del programa");
     }
 }
-// Opcion 5 por terminar
