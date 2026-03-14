@@ -17,7 +17,7 @@ public class Pelicula {
 
     public Pelicula(String titulo, int duracion, int calificacionEdad, String genero) {
         this.titulo = titulo;
-        this.duracion = duracion;
+        setDuracion(duracion);
         establecerCalificacionEdad(calificacionEdad);
         this.genero = genero;
         generarCodigo();
