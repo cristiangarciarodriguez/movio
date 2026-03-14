@@ -5,6 +5,8 @@ import java.util.Scanner;
 
 public class Main {
 
+    static ArrayList<Cine> cines = new ArrayList<>();
+
     /**
      * Lee un numero entero del usuario con control de errores
      *
@@ -62,40 +64,66 @@ public class Main {
         return opcion;
     }
 
+    public static Cine buscarCine(String nombre) {
+        Cine cineBuscado = null;
+        for (Cine cine : cines) {
+            if (cine.getNombre().equalsIgnoreCase(nombre)) {
+                cineBuscado = cine;
+            }
+        }
+        return cineBuscado;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         // ======== Cine ========== //
         Cine cine1 = new Cine("Vergeles", "Granada", "España");
+        Cine cine2 = new Cine("Kinepolis", "Madrid", "España");
+
+        cines.add(cine1);
+
+        cines.add(cine2);
 
         // ======== Peliculas ========== //
         Pelicula peli1 = new Pelicula("Matrix", 136, 16, "Ciencia ficción");
         Pelicula peli2 = new Pelicula("Inception", 148, 12, "Ciencia ficción");
         Pelicula peli3 = new Pelicula("El Señor de los Anillos", 178, 12, "Fantasía");
+
         cine1.agregarPelicula(peli1);
+
         cine1.agregarPelicula(peli2);
+
         cine1.agregarPelicula(peli3);
 
         // ======== Salas ========== //
         Sala sala1 = new Sala(120);
         Sala sala2 = new Sala(100);
         Sala sala3 = new Sala(150);
+
         cine1.agregarSala(sala1);
+
         cine1.agregarSala(sala2);
+
         cine1.agregarSala(sala3);
 
         // ======== Proyecciones ========== //
         Proyeccion proyeccion1 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 18, 0));
         Proyeccion proyeccion2 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 19, 0)); // se solapa con la 1
         Proyeccion proyeccion3 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 21, 0)); // no se solapa
+
         sala1.aniadirProyeccion(proyeccion1);
+
         sala1.aniadirProyeccion(proyeccion2);
+
         sala1.aniadirProyeccion(proyeccion3);
 
         Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
+
         sala2.aniadirProyeccion(proyeccion4);
         Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
         Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
+
         sala3.aniadirProyeccion(proyeccion6);
 
         // Pruebas iniciales
@@ -111,13 +139,15 @@ public class Main {
         final int MAYORES_18 = 18;
 
         String codigoBuscar;
+        String nombreCineBuscar;
         Pelicula peliculaEncontrada;
         Sala salaEncontrada;
+        Cine cineEncontrado;
         ArrayList<Boolean> resultados = new ArrayList<>();
         int opcionElegida;
         int opcionElegidaSubmenu;
         String menuPrincipal = """
-                ===== GESTIÓN STEMOS EN EL CINE =====
+                ===== MENÚ PRINCIPAL =====
                 1. Gestionar Cines
                 2. Gestionar Salas
                 3. Gestionar Películas
@@ -156,22 +186,62 @@ public class Main {
 
         do {
             opcionElegida = leerOpcionMenu(menuPrincipal, 1, 5, scanner);
+            // ========= GESTIONAR CINE ========= //
             if (opcionElegida == 1) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionCines, 1, 2, scanner);
+                    // 1. Ver detalles de un cine
                     if (opcionElegidaSubmenu == 1) {
-                        // 1. Ver detalles de un cine
-                        System.out.println(cine1.mostrarDetalles());
+                        System.out.println(" Introduce el nombre del cine para mostrar sus detalles");
+                        nombreCineBuscar = scanner.nextLine();
+                        cineEncontrado = buscarCine(nombreCineBuscar);
+                        if (cineEncontrado != null) {
+                            System.out.println(cineEncontrado.mostrarDetalles());
+                        } else {
+                            System.err.println(" Cine no encontrado");
+                        }
                     }
                 } while (opcionElegidaSubmenu != 2);
 
+                // ========= GESTIONAR SALAS ========= //
             } else if (opcionElegida == 2) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionSalas, 1, 5, scanner);
+
+                    // 1. Listar salas de cine
                     if (opcionElegidaSubmenu == 1) {
-                        // 1. Listar salas de cine
-                    } else if (opcionElegidaSubmenu == 2) {
+                        System.out.println(" Introduce el nombre del cine para mostrar sus salas");
+                        nombreCineBuscar = scanner.nextLine();
+                        cineEncontrado = buscarCine(nombreCineBuscar);
+
+                        if (cineEncontrado != null) {
+                            System.out.println(cineEncontrado.listarSalas());
+                        } else {
+                            System.err.println(" Cine no encontrado");
+                        }
+
                         // 2. Consultar disponibilidad de una sala
+                    } else if (opcionElegidaSubmenu == 2) {
+                        System.out.println(" Introduce el nombre del cine");
+                        nombreCineBuscar = scanner.nextLine();
+                        cineEncontrado = buscarCine(nombreCineBuscar);
+
+                        if (cineEncontrado != null) {
+                            System.out.println("Introduce el código de sala para ver su disponibilidad");
+                            codigoBuscar = scanner.nextLine();
+                            salaEncontrada = cineEncontrado.buscarSalaCodigo(codigoBuscar);
+                            if (salaEncontrada != null) {
+                                if (salaEncontrada.estaDisponible()) {
+                                    System.out.println("Sala disponible");
+                                } else {
+                                    System.err.println("Sala ocupada");
+                                }
+                            } else {
+                                System.err.println("Sala no encontrada");
+                            }
+                        } else {
+                            System.err.println(" Cine no encontrado");
+                        }
                     } else if (opcionElegidaSubmenu == 3) {
                         // 3. Programar pelicula en una sala
                     } else if (opcionElegidaSubmenu == 4) {
@@ -213,7 +283,8 @@ public class Main {
                 } while (opcionElegidaSubmenu != 6);
             }
         } while (opcionElegida != 5);
-        System.out.println("Has salido del programa");
+        System.out.println(
+                "Has salido del programa");
 
 // ================= MENU ANTIGUO INCIAL =================
         // do {
