@@ -219,10 +219,26 @@ public class Cine {
         return resultadosCancelacion;
     }
 
+    public String listarSalas() {
+        String listadoSalas = "";
+        String estadoSala;
+
+        for (Sala sala : salas) {
+            if (sala.estaDisponible()) {
+                estadoSala = "Libre";
+            } else {
+                estadoSala = " Ocupada";
+            }
+            listadoSalas += "Código de sala: " + sala.getCodigo() + " | Capacidad máximas: " + sala.getCapacidadMaxima() + " Estado actual: " + estadoSala + "\n";
+        }
+        return listadoSalas;
+    }
+
     public String mostrarDetalles() {
         int totalSalas;
         totalSalas = salas.size();
         return nombre.toUpperCase() + "\n"
                 + "País: " + pais + " | Código: " + codigo + " | Nº Salas: " + totalSalas;
     }
+
 }
