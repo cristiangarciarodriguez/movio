@@ -97,17 +97,14 @@ public class Main {
         Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
         sala2.aniadirProyeccion(proyeccion4);
         Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
-        sala2.aniadirProyeccion(proyeccion5);
-        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 9, 7, 0));
+        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
         sala3.aniadirProyeccion(proyeccion6);
 
-
-
         // Pruebas iniciales
-        System.out.println(peli1);
-        System.out.println(proyeccion1);
-        System.out.println(sala1);
-        System.out.println(LocalDateTime.now());
+        // System.out.println(peli1);
+        // System.out.println(proyeccion1);
+        // System.out.println(sala1);
+        // System.out.println(LocalDateTime.now());
 
         // ========  M E N U   O P C I O N E S  ========== //
         final int TODOSPUBLICOS = 0;
@@ -119,7 +116,7 @@ public class Main {
         String codigoBuscar;
         Pelicula peliculaEncontrada;
         Sala salaEncontrada;
-        ArrayList<Boolean> errores = new ArrayList<>();
+        ArrayList<Boolean> resultados = new ArrayList<>();
         int opcionElegida;
         String menuOpciones = """
                 ===== GESTIÓN STEMOS EN EL CINE =====
@@ -195,7 +192,7 @@ public class Main {
                             fechaInicio = LocalDateTime.parse(fechaHoraInicio, formato);
                             valido = true;
                         } catch (DateTimeParseException e) {
-                            System.out.println("Formato incorrecto. Introducelo de nuevo");
+                            System.out.println("Formato incorrecto. Introdúcelo de nuevo");
                         }
                     } while (!valido);
 
@@ -206,13 +203,13 @@ public class Main {
                     if (cine1.buscarSalaCodigo(codigoBuscar) != null) {
                         salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
 
-                        errores = cine1.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
-                        if (errores.get(0)) {
+                        resultados = cine1.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
+                        if (resultados.get(0)) {
                             System.out.println("Proyeccion añadida con exito");
                         } else {
-                            if (!errores.get(1)) {
+                            if (!resultados.get(1)) {
                                 System.err.println("Error, la proyección se solapa con otras existentes");
-                            } else if (!errores.get(2)) {
+                            } else if (!resultados.get(2)) {
                                 System.err.println(" Error, la proyección ya está en la sala ");
                             }
                         }
@@ -229,17 +226,24 @@ public class Main {
                 codigoBuscar = scanner.nextLine();
                 salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
                 if (salaEncontrada != null) {
-                    proyeccionEnCurso = salaEncontrada.estaDisponible();
-                    if (proyeccionEnCurso == null) {
+                    if (salaEncontrada.estaDisponible()) {
                         System.out.println("Sala disponible actualmente");
                     } else {
+                        proyeccionEnCurso = salaEncontrada.buscarProyeccionEnCurso();
                         System.err.println("Ocupada, proyeccion en curso:\n" + proyeccionEnCurso);
                     }
                 }
             } else if (opcionElegida == 5) {
                 System.out.println("Introduce el codigo de la proyeccion que deseas cancelar");
                 codigoBuscar = scanner.nextLine();
-
+                resultados = cine1.cancelarProyeccionCodigo(codigoBuscar);
+                if (resultados.get(0)) {
+                    System.out.println(" Proyeccion con código " + codigoBuscar + ": Cancelada");
+                } else {
+                    if (!resultados.get(1)) {
+                        System.err.println("Proyección no cancelada: La proyeccion no disponible en cine " + cine1.getNombre());
+                    }
+                }
             }
         } while (opcionElegida != 0);
         System.out.println(
