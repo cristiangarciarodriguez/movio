@@ -218,15 +218,11 @@ public class Cine {
         }
         return resultadosCancelacion;
     }
-}
-// Cancelar proyeccion
-// Buscar sala (codigo)
-// Mostrar proyeccion (codigo)
-// Buscar proyeccion (codigo)
-// Mostrar salas del cine
-// Mostrar todas las proyecciones de una pelicula
-// Mostrar peliculas (todas las del cine)
-// Mostrar cartelera (proyecciones activas en sala)
-// Comprobar disponibilidad de una sala justo en este momento DATETIME.now()
-// Buscar sala por codigo de proyeccion (mostrar sala y proyeccion)
 
+    public String mostrarDetalles() {
+        int totalSalas;
+        totalSalas = salas.size();
+        return nombre.toUpperCase() + "\n"
+                + "País: " + pais + " | Código: " + codigo + " | Nº Salas: " + totalSalas;
+    }
+}

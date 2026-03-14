@@ -161,8 +161,7 @@ public class Main {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionCines, 1, 2, scanner);
                     if (opcionElegidaSubmenu == 1) {
                         // 1. Ver detalles de un cine
-                    } else if (opcionElegidaSubmenu == 2) {
-                        // 2. Volver al menu principal
+                        System.out.println(cine1.mostrarDetalles());
                     }
                 } while (opcionElegidaSubmenu != 2);
 
@@ -219,7 +218,6 @@ public class Main {
 // ================= MENU ANTIGUO INCIAL =================
         // do {
         //     opcionElegida = leerOpcionMenu(menuPrincipal, 1, 5, scanner);
-
         //     if (opcionElegida == 1) {
         //         System.out.println("Introduce la capacidad de la sala que deseas añadir");
         //         int capacidadSala = scanner.nextInt();
@@ -230,7 +228,6 @@ public class Main {
         //             System.err.println(" Error! Sala repetida");
         //         }
         //         scanner.nextLine();
-
         //     } else if (opcionElegida == 2) {
         //         System.out.println("Introduce el titulo de la pelicula");
         //         String titulo = scanner.nextLine();
@@ -254,9 +251,7 @@ public class Main {
         //         scanner.nextLine();
         //         System.out.println("Introduce el género de la pelicula");
         //         String genero = scanner.nextLine();
-
         //         Pelicula nuevaPelicula = new Pelicula(titulo, duracion, calificacionEdad, genero);
-
         //         if (!cine1.existePeliculaIgual(nuevaPelicula)) {
         //             cine1.agregarPelicula(nuevaPelicula);
         //             System.out.println("Pelicula agregada a Cine " + cine1.getNombre() + " con éxito");
@@ -267,17 +262,14 @@ public class Main {
         //         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
         //         LocalDateTime fechaInicio = null;
         //         boolean valido = false;
-
         //         System.out.println("Introduce el codigo de la pelicula a programar");
         //         codigoBuscar = scanner.nextLine();
-
         //         //Busco pelicula
         //         if (cine1.buscarPeliculaCodigo(codigoBuscar) != null) {
         //             peliculaEncontrada = cine1.buscarPeliculaCodigo(codigoBuscar);
         //             do {
         //                 System.out.println("Introduce fecha y hora (dd-MM-yyyy HH:mm): ");
         //                 String fechaHoraInicio = scanner.nextLine();
-
         //                 try {
         //                     fechaInicio = LocalDateTime.parse(fechaHoraInicio, formato);
         //                     valido = true;
@@ -285,14 +277,11 @@ public class Main {
         //                     System.out.println("Formato incorrecto. Introdúcelo de nuevo");
         //                 }
         //             } while (!valido);
-
         //             System.out.println("Introduce el codigo de la sala donde añadir la proyeccion");
         //             codigoBuscar = scanner.nextLine();
-
         //             //Busco sala
         //             if (cine1.buscarSalaCodigo(codigoBuscar) != null) {
         //                 salaEncontrada = cine1.buscarSalaCodigo(codigoBuscar);
-
         //                 resultados = cine1.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
         //                 if (resultados.get(0)) {
         //                     System.out.println("Proyeccion añadida con exito");
@@ -309,7 +298,6 @@ public class Main {
         //         } else {
         //             System.err.println("Pelicula no encontrada en Cine " + cine1.getNombre());
         //         }
-
         //     } else if (opcionElegida == 4) {
         //         Proyeccion proyeccionEnCurso;
         //         System.out.println("Introduce el codigo de sala para ver su disponibilidad");
