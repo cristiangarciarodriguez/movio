@@ -20,7 +20,7 @@ public class Cine {
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.pais = pais;
-        setCodigo();
+        generarCodigo();
     }
 
     /**
@@ -66,7 +66,7 @@ public class Cine {
         return codigo;
     }
 
-    private void setCodigo() {
+    private void generarCodigo() {
         this.codigo = "CN-" + contadorCines;
         contadorCines++;
     }
@@ -89,8 +89,8 @@ public class Cine {
 
     @Override
     public String toString() {
-        return nombre.toUpperCase() + "\nCiudad: " + ciudad + "ais=" + pais + ", codigo=" + codigo + ", salas="
-                + salas + "]";
+        return nombre.toUpperCase() + "\nCiudad: " + ciudad + "Pais: " + pais + ", Codigo: " + codigo + ", Salas: "
+                + salas;
     }
 
     // Agregar sala
@@ -196,6 +196,5 @@ public class Cine {
     // Mostrar peliculas (todas las del cine)
     // Mostrar cartelera (proyecciones activas en sala)
     // Comprobar disponibilidad de una sala justo en este momento DATETIME.now()
-    // Buscar sala por codigo de proyeccion (mostrar sala y proyeccion)
     // Buscar sala por codigo de proyeccion (mostrar sala y proyeccion)
 }
