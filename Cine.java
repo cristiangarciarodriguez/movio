@@ -97,7 +97,7 @@ public class Cine {
     public boolean agregarSala(Sala sala) {
         boolean salaAgregada = true;
         for (Sala s : salas) {
-            if (s.getCodigo().equals(sala.getCodigo())) {
+            if (s.getCodigo().equalsIgnoreCase(sala.getCodigo())) {
                 salaAgregada = false;
             }
         }
@@ -111,7 +111,7 @@ public class Cine {
     public boolean agregarPelicula(Pelicula pelicula) {
         boolean peliculaAgregada = true;
         for (Pelicula p : peliculas) {
-            if (p.getCodigo().equals(pelicula.getCodigo())) {
+            if (p.getCodigo().equalsIgnoreCase(pelicula.getCodigo())) {
                 peliculaAgregada = false;
             }
         }
@@ -124,7 +124,7 @@ public class Cine {
     public Pelicula buscarPeliculaCodigo(String codigo) {
         Pelicula encontrada = null;
         for (Pelicula pelicula : peliculas) {
-            if (pelicula.getCodigo().equals(codigo)) {
+            if (pelicula.getCodigo().equalsIgnoreCase(codigo)) {
                 encontrada = pelicula;
             }
         }
@@ -134,7 +134,7 @@ public class Cine {
     public Sala buscarSalaCodigo(String codigo) {
         Sala encontrada = null;
         for (Sala sala : salas) {
-            if (sala.getCodigo().equals(codigo)) {
+            if (sala.getCodigo().equalsIgnoreCase(codigo)) {
                 encontrada = sala;
             }
         }
@@ -151,11 +151,12 @@ public class Cine {
      * @return Array de booleanos para gestionar los errores
      *
      * Si no exite la sala ni la pelicula devuelvo la lista con dos posiciones (
-     * [0] -> No existe la sala. [1] --> No exite la pelicila). Si exiten
+     * [0] -> No existe la sala. [1] --> No exite la pelicula). Si exiten
      * devulevo el array de errores del metodo aniadirProyeccion
      */
     public ArrayList<Boolean> programarPeliculaEnSala(Pelicula pelicula, LocalDateTime inicio, Sala sala) {
         ArrayList<Boolean> errores = new ArrayList<>(Arrays.asList(true, true));
+
         if (salas.contains(sala) && peliculas.contains(pelicula)) {
             Proyeccion proyeccion = new Proyeccion(pelicula, inicio);
             errores = sala.aniadirProyeccion(proyeccion);
@@ -184,17 +185,48 @@ public class Cine {
         return existe;
     }
 
-    // Cancelar proyeccion
-    // Mostrar pelicula (codigo)
-    // Buscar pelicula (codigo)
-    // Mostrar sala (codigo)
-    // Buscar sala (codigo)
-    // Mostrar proyeccion (codigo)
-    // Buscar proyeccion (codigo)
-    // Mostrar salas del cine
-    // Mostrar todas las proyecciones de una pelicula
-    // Mostrar peliculas (todas las del cine)
-    // Mostrar cartelera (proyecciones activas en sala)
-    // Comprobar disponibilidad de una sala justo en este momento DATETIME.now()
-    // Buscar sala por codigo de proyeccion (mostrar sala y proyeccion)
+    /**
+     * Método que permite cancelar una proyección en el cine a partir del código
+     * de la proyeccion.
+     *
+     *
+     * @param codigoProyeccion Código de la proyección a cancelar
+     * @return ArrayList de booleanos para gestionar los resultados de la
+     * cancelación.
+     *
+     */
+    // Posicion [0] --> true si se ha cancelado la proyección con éxito.
+    // Si no se puede cancelar:
+    // Posicion [1] --> false si la proyeccion no está en ninguna sala.
+    public ArrayList<Boolean> cancelarProyeccionCodigo(String codigoProyeccion) {
+        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false));
+        Sala salaConProyeccion = null;
+        Proyeccion proyeccionAEliminar = null;
+
+        for (Sala sala : salas) {
+            if (sala.buscarProyeccionCodigo(codigoProyeccion) != null) {
+                proyeccionAEliminar = sala.buscarProyeccionCodigo(codigoProyeccion);
+                salaConProyeccion = sala;
+                resultadosCancelacion.set(1, true);
+            }
+        }
+
+        if (salaConProyeccion != null && proyeccionAEliminar != null) {
+            salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
+            resultadosCancelacion.set(0, true);
+
+        }
+        return resultadosCancelacion;
+    }
 }
+// Cancelar proyeccion
+// Buscar sala (codigo)
+// Mostrar proyeccion (codigo)
+// Buscar proyeccion (codigo)
+// Mostrar salas del cine
+// Mostrar todas las proyecciones de una pelicula
+// Mostrar peliculas (todas las del cine)
+// Mostrar cartelera (proyecciones activas en sala)
+// Comprobar disponibilidad de una sala justo en este momento DATETIME.now()
+// Buscar sala por codigo de proyeccion (mostrar sala y proyeccion)
+
