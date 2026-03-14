@@ -59,7 +59,7 @@ public class Sala {
     public Proyeccion buscarProyeccionCodigo(String codigo) {
         Proyeccion encontrada = null;
         for (Proyeccion proyeccion : proyecciones) {
-            if (proyeccion.getCodigo().equals(codigo)) {
+            if (proyeccion.getCodigo().equalsIgnoreCase(codigo)) {
                 encontrada = proyeccion;
             }
         }
@@ -105,7 +105,7 @@ public class Sala {
      * @param codigo Codigo de la proyeccion que se desea cancelar
      * @return Devuelve true si se ha cancelado(eliminado) o false si no.
      */
-    public boolean cancelarProyeccion(Proyeccion proyeccion) {
+    public boolean eliminarProyeccion(Proyeccion proyeccion) {
         return proyecciones.remove(proyeccion);
     }
 
@@ -115,7 +115,7 @@ public class Sala {
      *
      * @return Devuleve la proyeccion que esta en curso actualmente
      */
-    public Proyeccion estaDisponible() {
+    public Proyeccion buscarProyeccionEnCurso() {
         Proyeccion proyeccionEnCurso = null;
         LocalDateTime ahora = LocalDateTime.now();
         for (Proyeccion proyeccion : proyecciones) {
@@ -124,6 +124,25 @@ public class Sala {
             }
         }
         return proyeccionEnCurso;
+    }
+
+    /**
+     * Metodo que comprueba si hay alguna proyeccion en curso en este mismo
+     * momento
+     *
+     * @return Devuleve disponible = true si la sala esta libre a esa hora o
+     * disponible = false si esta ocupada
+     */
+    public boolean estaDisponible() {
+        LocalDateTime ahora = LocalDateTime.now();
+        boolean disponible = true;
+
+        for (Proyeccion proyeccion : proyecciones) {
+            if (ahora.isAfter(proyeccion.getInicio()) && ahora.isBefore(proyeccion.getFin())) {
+                disponible = false;
+            }
+        }
+        return disponible;
     }
 
 }
