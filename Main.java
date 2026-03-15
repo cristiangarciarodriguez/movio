@@ -476,9 +476,8 @@ public class Main {
                         if (cine1.registrarCliente(nuevoCliente)) {
                             System.out.println("Cliente registrado");
                         } else {
-                            System.err.println("El cliente ya estaba registrado en el cine");
+                            System.err.println("REGISTRO CANCELADO: El DNI del cliente ya estaba registrado en el cine.");
                         }
-
                     }
                 } while (opcionElegidaSubmenu != 6);
             }
