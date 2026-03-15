@@ -89,6 +89,13 @@ public class Main {
         return salaBuscada;
     }
 
+    public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner scanner) {
+        imprimirMensaje(mensaje);
+        String codigoPelicula = scanner.nextLine();
+        Pelicula peliculaBuscada = cine.buscarPeliculaCodigo(codigoPelicula);
+        return peliculaBuscada;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -339,6 +346,8 @@ public class Main {
 
                         // 2. Ver detalles de una película
                     } else if (opcionElegidaSubmenu == 2) {
+                        peliculaEncontrada = pedirPelicula("Introduce el codigo de la pelicula deseada", cine1, scanner);
+                        System.out.println(peliculaEncontrada.detallePelicula());
                         
                     } else if (opcionElegidaSubmenu == 3) {
                         // 3. Ver proyecciones de una película

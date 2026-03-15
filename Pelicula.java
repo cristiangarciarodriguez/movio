@@ -89,4 +89,10 @@ public class Pelicula {
                 + "--------------------";
     }
 
+    public String detallePelicula() {
+        return "Título: " + titulo + "\n"
+                + "Duración: " + duracion + " minutos\n"
+                + "Clasificación edad: " + calificacionEdad + "\n"
+                + "Género: " + genero + "\n";
+    }
 }
