@@ -347,10 +347,15 @@ public class Main {
                         // 2. Ver detalles de una película
                     } else if (opcionElegidaSubmenu == 2) {
                         peliculaEncontrada = pedirPelicula("Introduce el codigo de la pelicula deseada", cine1, scanner);
-                        System.out.println(peliculaEncontrada.detallePelicula());
-                        
-                    } else if (opcionElegidaSubmenu == 3) {
+                        if (peliculaEncontrada != null) {
+                            System.out.println(peliculaEncontrada.detallePelicula());
+                        } else {
+                            System.err.println("Película no encontrada");
+                        }
+
                         // 3. Ver proyecciones de una película
+                    } else if (opcionElegidaSubmenu == 3) {
+
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Volver al menu principal
                     }
