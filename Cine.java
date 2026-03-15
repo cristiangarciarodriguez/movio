@@ -245,4 +245,17 @@ public class Cine {
                 + "País: " + pais + " | Código: " + codigo + " | Nº Salas: " + totalSalas;
     }
 
+    public String listarPeliculas() {
+        String listadoPeliculas = "PELICULAS CINE " + nombre.toUpperCase() + "\n";
+        if (!peliculas.isEmpty()) {
+            for (Pelicula pelicula : peliculas) {
+                listadoPeliculas += " - " + pelicula.getTitulo() + "\n";
+            }
+        } else {
+            listadoPeliculas = " No hay peliculas registradas en cine " + nombre;
+        }
+        return listadoPeliculas;
+
+    }
+
 }

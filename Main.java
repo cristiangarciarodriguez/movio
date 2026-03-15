@@ -303,7 +303,7 @@ public class Main {
                             System.err.println(" Cine no encontrado");
                         }
 
-                    // 4. Cancelar proyección
+                        // 4. Cancelar proyección
                     } else if (opcionElegidaSubmenu == 4) {
                         // cineEncontrado = pedirCine("Introduce el nombre del cine donde deseas Programar películas", scanner);
                         cineEncontrado = cine1;
@@ -317,7 +317,7 @@ public class Main {
                                 System.err.println("Proyeccion no cancelada por el siguiente motivo:");
                                 if (!resultados.get(1)) {
                                     System.err.println("  - Proyección no disponible en cine " + cineEncontrado.getNombre());
-                                } 
+                                }
                                 if (!resultados.get(2)) {
                                     System.err.println("  - Proyección ya finalizada");
                                 }
@@ -328,13 +328,18 @@ public class Main {
                     }
                 } while (opcionElegidaSubmenu != 5);
 
+                // ========= GESTIONAR PELÍCULAS ========= //
             } else if (opcionElegida == 3) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionPeliculas, 1, 4, scanner);
+                    // 1. Listar peliculas
                     if (opcionElegidaSubmenu == 1) {
-                        // 1. Listar peliculas
-                    } else if (opcionElegidaSubmenu == 2) {
+                        System.out.println(cine1.listarPeliculas());
+                        System.out.println(cine2.listarPeliculas());
+
                         // 2. Ver detalles de una película
+                    } else if (opcionElegidaSubmenu == 2) {
+                        
                     } else if (opcionElegidaSubmenu == 3) {
                         // 3. Ver proyecciones de una película
                     } else if (opcionElegidaSubmenu == 4) {
