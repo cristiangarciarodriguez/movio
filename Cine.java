@@ -326,4 +326,37 @@ public class Cine {
         }
         return aforo;
     }
+
+    // Posicion [0] --> true si se ha cancelado la asistencia con éxito.
+    // Si no se puede cancelar:
+    // Posicion [1] --> false si el cliente no está en la proyección.
+    // Posicion [2] --> false si la proyeccion ya ha finalizado.
+    // Posicion [3] --> false si el cliente no exite.
+    // Posicion [4] --> false si la proyeccion no existe.
+    public ArrayList<Boolean> cancelarAsistencia(Cliente cliente, Proyeccion proyeccion) {
+        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(true, true, true, true));
+
+        if (cliente != null && proyeccion != null) {
+            //Si la proyeccion tiene al cliente y no ha finalizado cancelo la asistencia
+            if (proyeccion.getAsistentes().contains(cliente) && !proyeccion.finalizada()) {
+                proyeccion.cancelarAsistente(cliente);
+            } else {
+                resultadosCancelacion.set(0, false);
+                if (!proyeccion.getAsistentes().contains(cliente)) {
+                    resultadosCancelacion.set(1, false);
+                }
+                if (proyeccion.finalizada()) {
+                    resultadosCancelacion.set(2, false);
+                }
+            }
+        } else {
+            if (cliente == null) {
+                resultadosCancelacion.set(3, false);
+            }
+            if (proyeccion == null) {
+                resultadosCancelacion.set(4, false);
+            }
+        }
+        return resultadosCancelacion;
+    }
 }
