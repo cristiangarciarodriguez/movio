@@ -424,22 +424,23 @@ public class Main {
                         // 2. Cancelar asistencia
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner);
-
-                        if (clienteEncontrado != null && proyeccionEncontrada != null) {
-                            //Si la proyeccion tiene al cliente y no ha finalizado cancelo la asistencia
-                            if (proyeccionEncontrada.getAsistentes().contains(clienteEncontrado) && !proyeccionEncontrada.finalizada()) {
-                                proyeccionEncontrada.cancelarAsistente(clienteEncontrado);
-                                System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " en la proyección " + proyeccionEncontrada);
-                            } else {
-                                if (!proyeccionEncontrada.getAsistentes().contains(clienteEncontrado)) {
-                                    System.err.println("El clinete no está en la proyección");
-                                }
-                                if (proyeccionEncontrada.finalizada()) {
-                                    System.err.println("No se puede cancelar asistencia porque la proyeccion ya ha acabado");
-                                }
-                            }
+                        resultados = cine1.cancelarAsistencia(clienteEncontrado, proyeccionEncontrada);
+                        if (resultados.get(0)) {
+                            System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido()
+                                    + " en la proyección " + proyeccionEncontrada);
                         } else {
-                            System.err.println("Cliente o proyección no encontrados");
+                            if (!resultados.get(1)) {
+                                System.err.println("El cliente no está en la proyección");
+                            }
+                            if (!resultados.get(2)) {
+                                System.err.println("La proyección ha finalizado");
+                            }
+                            if (!resultados.get(3)) {
+                                System.err.println("El cliente no existe");
+                            }
+                            if (!resultados.get(4)) {
+                                System.err.println("La proyección no exite");
+                            }
                         }
 
                     } else if (opcionElegidaSubmenu == 3) {
