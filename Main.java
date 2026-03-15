@@ -171,6 +171,8 @@ public class Main {
         cine1.registrarCliente(cliente3);
         cine1.registrarCliente(cliente4);
 
+        proyeccion1.registrarAsistente(cliente4);
+
         // Pruebas iniciales
         // System.out.println(peli1);
         // System.out.println(proyeccion1);
@@ -322,6 +324,8 @@ public class Main {
                                             System.err.println("Error, la proyección se solapa con otras existentes");
                                         } else if (!resultados.get(2)) {
                                             System.err.println(" Error, la proyección ya está en la sala ");
+                                        } else if (!resultados.get(3)) {
+                                            System.err.println("Error, aforo de la sala superado");
                                         }
                                     }
                                 } else {
@@ -399,7 +403,7 @@ public class Main {
                                 && !proyeccionEncontrada.finalizada()
                                 && cine1.comprobarAforoProyeccion(proyeccionEncontrada).equalsIgnoreCase("Libre")
                                 && clienteEncontrado != null) {
-                            proyeccionEncontrada.registrarCliente(clienteEncontrado);
+                            proyeccionEncontrada.registrarAsistente(clienteEncontrado);
                             System.out.println("Cliente: " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " registrado con éxito");
                         } else {
                             if (proyeccionEncontrada == null) {
@@ -418,6 +422,26 @@ public class Main {
 
                     } else if (opcionElegidaSubmenu == 2) {
                         // 2. Cancelar asistencia
+                        clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
+                        proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner);
+
+                        if (clienteEncontrado != null && proyeccionEncontrada != null) {
+                            //Si la proyeccion tiene al cliente y no ha finalizado cancelo la asistencia
+                            if (proyeccionEncontrada.getAsistentes().contains(clienteEncontrado) && !proyeccionEncontrada.finalizada()) {
+                                proyeccionEncontrada.cancelarAsistente(clienteEncontrado);
+                                System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " en la proyección " + proyeccionEncontrada);
+                            } else {
+                                if (!proyeccionEncontrada.getAsistentes().contains(clienteEncontrado)) {
+                                    System.err.println("El clinete no está en la proyección");
+                                }
+                                if (proyeccionEncontrada.finalizada()) {
+                                    System.err.println("No se puede cancelar asistencia porque la proyeccion ya ha acabado");
+                                }
+                            }
+                        } else {
+                            System.err.println("Cliente o proyección no encontrados");
+                        }
+
                     } else if (opcionElegidaSubmenu == 3) {
                         // 3. Ver lista de clientes en una proyección
                     } else if (opcionElegidaSubmenu == 4) {
