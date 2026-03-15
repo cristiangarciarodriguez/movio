@@ -84,7 +84,7 @@ public class Proyeccion {
                 + "-----------------------------";
     }
 
-    public boolean registrarCliente(Cliente cliente) {
+    public boolean registrarAsistente(Cliente cliente) {
         boolean registrado = false;
         if (!asistentes.contains(cliente)) {
             asistentes.add(cliente);
@@ -99,5 +99,14 @@ public class Proyeccion {
             finalizada = true;
         }
         return finalizada;
+    }
+
+    public boolean cancelarAsistente(Cliente cliente) {
+        boolean cancelado = false;
+        if (asistentes.contains(cliente)) {
+            asistentes.remove(cliente);
+            cancelado = true;
+        }
+        return cancelado;
     }
 }
