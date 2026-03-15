@@ -116,9 +116,7 @@ public class Main {
         // ======== Cine ========== //
         Cine cine1 = new Cine("Vergeles", "Granada", "España");
         Cine cine2 = new Cine("Kinepolis", "Madrid", "España");
-
         cines.add(cine1);
-
         cines.add(cine2);
 
         // ======== Peliculas ========== //
@@ -131,34 +129,31 @@ public class Main {
         cine1.agregarPelicula(peli2);
         cine1.agregarPelicula(peli3);
         cine1.agregarPelicula(peli4);
+
         // ======== Salas ========== //
         Sala sala1 = new Sala(120);
         Sala sala2 = new Sala(100);
         Sala sala3 = new Sala(150);
 
         cine1.agregarSala(sala1);
-
         cine1.agregarSala(sala2);
-
         cine1.agregarSala(sala3);
 
         // ======== Proyecciones ========== //
         Proyeccion proyeccion1 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 18, 0));
         Proyeccion proyeccion2 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 19, 0)); // se solapa con la 1
         Proyeccion proyeccion3 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 21, 0)); // no se solapa
-
-        sala1.aniadirProyeccion(proyeccion1);
-
-        sala1.aniadirProyeccion(proyeccion2);
-
-        sala1.aniadirProyeccion(proyeccion3);
-
         Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
-
-        sala2.aniadirProyeccion(proyeccion4);
         Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
         Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
+
+        sala1.aniadirProyeccion(proyeccion1);
+        sala1.aniadirProyeccion(proyeccion2);
+        sala1.aniadirProyeccion(proyeccion3);
+        sala2.aniadirProyeccion(proyeccion4);
         sala3.aniadirProyeccion(proyeccion6);
+
+
 
         // ======== Clientes ========== //
         Cliente cliente1 = new Cliente("Juan", "García", "12345678A", 25, "NORMAL");
@@ -442,9 +437,14 @@ public class Main {
                                 System.err.println("La proyección no exite");
                             }
                         }
-
                     } else if (opcionElegidaSubmenu == 3) {
                         // 3. Ver lista de clientes en una proyección
+                        proyeccionEncontrada = pedirProyeccion("Introduce la proyección donde deseas ver los asistentes", cine1, scanner);
+                        if (proyeccionEncontrada != null) {
+                            System.out.println(proyeccionEncontrada.mostrarasistentes());
+                        } else {
+                            System.err.println("La proyección no existe");
+                        }
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
                     } else if (opcionElegidaSubmenu == 5) {
