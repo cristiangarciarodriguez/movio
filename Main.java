@@ -314,8 +314,12 @@ public class Main {
                             if (resultados.get(0)) {
                                 System.out.println(" Proyeccion con código " + codigoBuscar + ": Cancelada");
                             } else {
+                                System.err.println("Proyeccion no cancelada por el siguiente motivo:");
                                 if (!resultados.get(1)) {
-                                    System.err.println("Proyección no cancelada: Proyeccion no disponible en cine " + cineEncontrado.getNombre());
+                                    System.err.println("  - Proyección no disponible en cine " + cineEncontrado.getNombre());
+                                } 
+                                if (!resultados.get(2)) {
+                                    System.err.println("  - Proyección ya finalizada");
                                 }
                             }
                         } else {

@@ -198,10 +198,12 @@ public class Cine {
     // Posicion [0] --> true si se ha cancelado la proyección con éxito.
     // Si no se puede cancelar:
     // Posicion [1] --> false si la proyeccion no está en ninguna sala.
+    // Posicion [2] --> false si la proyeccion ya ha finalizado.
     public ArrayList<Boolean> cancelarProyeccionCodigo(String codigoProyeccion) {
-        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false));
+        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false, false));
         Sala salaConProyeccion = null;
         Proyeccion proyeccionAEliminar = null;
+        LocalDateTime ahora = LocalDateTime.now();
 
         for (Sala sala : salas) {
             if (sala.buscarProyeccionCodigo(codigoProyeccion) != null) {
@@ -212,9 +214,11 @@ public class Cine {
         }
 
         if (salaConProyeccion != null && proyeccionAEliminar != null) {
-            salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
-            resultadosCancelacion.set(0, true);
-
+            if (proyeccionAEliminar.getFin().isAfter(ahora)) {
+                resultadosCancelacion.set(2, true);
+                salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
+                resultadosCancelacion.set(0, true);
+            }
         }
         return resultadosCancelacion;
     }
