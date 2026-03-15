@@ -66,6 +66,16 @@ public class Sala {
         return encontrada;
     }
 
+    public Proyeccion buscarProyeccion(Proyeccion proyeccionBuscada) {
+        Proyeccion encontrada = null;
+        for (Proyeccion proyeccion : proyecciones) {
+            if (proyeccionBuscada.getCodigo().equalsIgnoreCase(proyeccion.getCodigo())) {
+                encontrada = proyeccion;
+            }
+        }
+        return encontrada;
+    }
+
     /**
      * Método que permite añadir una proyeccion a una sala
      *
@@ -145,4 +155,24 @@ public class Sala {
         return disponible;
     }
 
+    /**
+     * Comprueba si el aforo de la sala para una proyección determinada está
+     * completo.
+     *
+     * El método compara el número de asistentes registrados en la proyección
+     * con la capacidad máxima de la sala. Si el número de asistentes es mayor o
+     * igual a la capacidad máxima, se considera que el aforo está completo.
+     *
+     * @param proyeccion Proyección cuya lista de asistentes se quiere
+     * comprobar.
+     * @return {@code true} si la sala ha alcanzado o superado su capacidad
+     * máxima, {@code false} si aún quedan plazas disponibles.
+     */
+    public boolean aforoCompleto(Proyeccion proyeccion) {
+        boolean salaCompleta = false;
+        if (proyeccion.getAsistentes().size() >= capacidadMaxima) {
+            salaCompleta = true;
+        }
+        return salaCompleta;
+    }
 }

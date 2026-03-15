@@ -64,4 +64,13 @@ public class Cliente {
         this.edad = edad;
     }
 
+    @Override
+    public String toString() {
+        return "Cliente: " + nombre + " " + apellido
+                + " | DNI: " + dni
+                + " | Edad: " + edad
+                + " | Entrada nº: " + numeroEntrada
+                + " | Tipo: " + tipoEntrada;
+    }
+
 }

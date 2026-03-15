@@ -75,25 +75,39 @@ public class Main {
         return cineBuscado;
     }
 
-    public static Cine pedirCine(String mensaje, Scanner scanner) {
+    public static Cine pedirCine(String mensaje, Scanner sc) {
         imprimirMensaje(mensaje);
-        String nombreCineBuscar = scanner.nextLine();
+        String nombreCineBuscar = sc.nextLine();
         Cine cineBuscado = buscarCine(nombreCineBuscar);
         return cineBuscado;
     }
 
-    public static Sala pedirSala(String mensaje, Cine cine, Scanner scanner) {
+    public static Sala pedirSala(String mensaje, Cine cine, Scanner sc) {
         imprimirMensaje(mensaje);
-        String codigoSala = scanner.nextLine();
+        String codigoSala = sc.nextLine();
         Sala salaBuscada = cine.buscarSalaCodigo(codigoSala);
         return salaBuscada;
     }
 
-    public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner scanner) {
+    public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner sc) {
         imprimirMensaje(mensaje);
-        String codigoPelicula = scanner.nextLine();
+        String codigoPelicula = sc.nextLine();
         Pelicula peliculaBuscada = cine.buscarPeliculaCodigo(codigoPelicula);
         return peliculaBuscada;
+    }
+
+    public static Proyeccion pedirProyeccion(String mensaje, Cine cine, Scanner sc) {
+        imprimirMensaje(mensaje);
+        String codigoProyeccion = sc.nextLine();
+        Proyeccion proyeccionBuscada = cine.buscarProyeccion(codigoProyeccion);
+        return proyeccionBuscada;
+    }
+
+    private static Cliente pedirDniCliente(String mensaje, Cine cine, Scanner sc) {
+        imprimirMensaje(mensaje);
+        String dniCliente = sc.nextLine();
+        Cliente clienteBuscado = cine.buscarClienteDni(dniCliente);
+        return clienteBuscado;
     }
 
     public static void main(String[] args) {
@@ -111,13 +125,12 @@ public class Main {
         Pelicula peli1 = new Pelicula("Matrix", 136, 16, "Ciencia ficción");
         Pelicula peli2 = new Pelicula("Inception", 148, 12, "Ciencia ficción");
         Pelicula peli3 = new Pelicula("El Señor de los Anillos", 178, 12, "Fantasía");
+        Pelicula peli4 = new Pelicula("Origen", 150, 12, "Acción");
 
         cine1.agregarPelicula(peli1);
-
         cine1.agregarPelicula(peli2);
-
         cine1.agregarPelicula(peli3);
-
+        cine1.agregarPelicula(peli4);
         // ======== Salas ========== //
         Sala sala1 = new Sala(120);
         Sala sala2 = new Sala(100);
@@ -145,8 +158,18 @@ public class Main {
         sala2.aniadirProyeccion(proyeccion4);
         Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
         Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
-
         sala3.aniadirProyeccion(proyeccion6);
+
+        // ======== Clientes ========== //
+        Cliente cliente1 = new Cliente("Juan", "García", "12345678A", 25, "NORMAL");
+        Cliente cliente2 = new Cliente("Ana", "López", "23456789B", 32, "NORMAL");
+        Cliente cliente3 = new Cliente("Carlos", "Martínez", "34567890C", 14, "INFANTIL");
+        Cliente cliente4 = new Cliente("Lucía", "Fernández", "45678901D", 67, "SENIOR");
+        Cliente cliente5 = new Cliente("Pedro", "Sánchez", "56789012E", 40, "DISCAPACIDAD");
+        cine1.registrarCliente(cliente1);
+        cine1.registrarCliente(cliente2);
+        cine1.registrarCliente(cliente3);
+        cine1.registrarCliente(cliente4);
 
         // Pruebas iniciales
         // System.out.println(peli1);
@@ -161,10 +184,11 @@ public class Main {
         final int MAYORES_18 = 18;
 
         String codigoBuscar;
-        String nombreCineBuscar;
         Pelicula peliculaEncontrada;
         Sala salaEncontrada;
         Cine cineEncontrado;
+        Cliente clienteEncontrado;
+        Proyeccion proyeccionEncontrada;
         ArrayList<Boolean> resultados = new ArrayList<>();
         int opcionElegida;
         int opcionElegidaSubmenu;
@@ -366,8 +390,32 @@ public class Main {
             } else if (opcionElegida == 4) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionClientes, 1, 6, scanner);
+                    // 1. Registrar cliente en una proyección
                     if (opcionElegidaSubmenu == 1) {
-                        // 1. Registrar cliente en una proyección
+                        clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente a registrar", cine1, scanner);
+                        proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección deseada", cine1, scanner);
+
+                        if (proyeccionEncontrada != null
+                                && !proyeccionEncontrada.finalizada()
+                                && cine1.comprobarAforoProyeccion(proyeccionEncontrada).equalsIgnoreCase("Libre")
+                                && clienteEncontrado != null) {
+                            proyeccionEncontrada.registrarCliente(clienteEncontrado);
+                            System.out.println("Cliente: " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " registrado con éxito");
+                        } else {
+                            if (proyeccionEncontrada == null) {
+                                System.err.println("Proyección no encontrada");
+                            }
+                            if (proyeccionEncontrada.finalizada()) {
+                                System.err.println("La proyección ya ha finalizado");
+                            }
+                            if (cine1.comprobarAforoProyeccion(proyeccionEncontrada).equalsIgnoreCase("Completo")) {
+                                System.err.println("Aforo completo, no hay asientos disponibles");
+                            }
+                            if (clienteEncontrado == null) {
+                                System.err.println("Cliente no encontrado");
+                            }
+                        }
+
                     } else if (opcionElegidaSubmenu == 2) {
                         // 2. Cancelar asistencia
                     } else if (opcionElegidaSubmenu == 3) {
@@ -376,8 +424,6 @@ public class Main {
                         // 4. Ver número total de asistentes
                     } else if (opcionElegidaSubmenu == 5) {
                         // 5. Registrar un cliente nuevo
-                    } else if (opcionElegidaSubmenu == 5) {
-                        // 6. Volver al menu principal
                     }
                 } while (opcionElegidaSubmenu != 6);
             }

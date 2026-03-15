@@ -16,6 +16,7 @@ public class Cine {
 
     private ArrayList<Sala> salas = new ArrayList<>();
     private ArrayList<Pelicula> peliculas = new ArrayList<>();
+    private ArrayList<Cliente> clientes = new ArrayList<>();
 
     public Cine(String nombre, String ciudad, String pais) {
         this.nombre = nombre;
@@ -108,6 +109,19 @@ public class Cine {
         return salaAgregada;
     }
 
+    public boolean registrarCliente(Cliente cliente) {
+        boolean clienteAgregado = true;
+        for (Cliente c : clientes) {
+            if (c.getDni().equalsIgnoreCase(cliente.getDni())) {
+                clienteAgregado = false;
+            }
+        }
+        if (clienteAgregado) {
+            clientes.add(cliente);
+        }
+        return clienteAgregado;
+    }
+
     // Añadir pelicula al cine ()
     public boolean agregarPelicula(Pelicula pelicula) {
         boolean peliculaAgregada = true;
@@ -140,6 +154,27 @@ public class Cine {
             }
         }
         return encontrada;
+    }
+
+    public Cliente buscarClienteDni(String dni) {
+        Cliente encontrado = null;
+        for (Cliente cliente : clientes) {
+            if (cliente.getDni().equalsIgnoreCase(dni)) {
+                encontrado = cliente;
+            }
+        }
+        return encontrado;
+    }
+
+    public Proyeccion buscarProyeccion(String codigoProyeccion) {
+        Proyeccion proyeccionEncontrada = null;
+
+        for (Sala sala : salas) {
+            if (sala.buscarProyeccionCodigo(codigoProyeccion) != null) {
+                proyeccionEncontrada = sala.buscarProyeccionCodigo(codigoProyeccion);
+            }
+        }
+        return proyeccionEncontrada;
     }
 
     /**
@@ -280,5 +315,15 @@ public class Cine {
             listadoProyecciones = " No exiten proyeciones para la película " + peliculaEncontrada.getTitulo();
         }
         return listadoProyecciones;
+    }
+
+    public String comprobarAforoProyeccion(Proyeccion proyeccion) {
+        String aforo = "Libre";
+        for (Sala sala : salas) {
+            if (sala.aforoCompleto(proyeccion)) {
+                aforo = "Completo";
+            }
+        }
+        return aforo;
     }
 }

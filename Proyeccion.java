@@ -67,6 +67,10 @@ public class Proyeccion {
         fin = inicio.plusMinutes(pelicula.getDuracion());
     }
 
+    public ArrayList<Cliente> getAsistentes() {
+        return asistentes;
+    }
+
     @Override
     public String toString() {
 
@@ -80,4 +84,20 @@ public class Proyeccion {
                 + "-----------------------------";
     }
 
+    public boolean registrarCliente(Cliente cliente) {
+        boolean registrado = false;
+        if (!asistentes.contains(cliente)) {
+            asistentes.add(cliente);
+        }
+        return registrado;
+    }
+
+    public boolean finalizada() {
+        LocalDateTime ahora = LocalDateTime.now();
+        boolean finalizada = false;
+        if (getFin().isBefore(ahora)) {
+            finalizada = true;
+        }
+        return finalizada;
+    }
 }
