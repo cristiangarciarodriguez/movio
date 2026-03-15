@@ -109,4 +109,17 @@ public class Proyeccion {
         }
         return cancelado;
     }
+
+    public String mostrarAsistentes() {
+        String listaAsistentes = "";
+        if (asistentes.isEmpty()) {
+            listaAsistentes = "No hay asistentes en la proyección";
+        } else {
+            for (Cliente cliente : asistentes) {
+                listaAsistentes += " - " + cliente.getNombre() + " " + cliente.getApellido();
+            }
+        }
+        return listaAsistentes;
+
+    }
 }
