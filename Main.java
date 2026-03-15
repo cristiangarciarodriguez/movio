@@ -110,6 +110,28 @@ public class Main {
         return clienteBuscado;
     }
 
+    private static Cliente crearNuevoCliente(Scanner sc) {
+
+        imprimirMensaje("Introduce el nombre del nuevo cliente");
+        String nombreNuevoCliente = sc.nextLine();
+
+        imprimirMensaje("Introduce el apellido");
+        String apellidoNuevoCliente = sc.nextLine();
+
+        imprimirMensaje("Introduce el DNI");
+        String dniNuevoCliente = sc.nextLine();
+
+        imprimirMensaje("Introduce la edad");
+        int edadNuevoCliente = sc.nextInt();
+        sc.nextLine();
+
+        imprimirMensaje("Introduce el tipo de entrada");
+        String tipoEntradaNuevoCliente = sc.nextLine();
+
+        Cliente nuevoCliente = new Cliente(nombreNuevoCliente, apellidoNuevoCliente, dniNuevoCliente, edadNuevoCliente, tipoEntradaNuevoCliente);
+        return nuevoCliente;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -153,8 +175,6 @@ public class Main {
         sala2.aniadirProyeccion(proyeccion4);
         sala3.aniadirProyeccion(proyeccion6);
 
-
-
         // ======== Clientes ========== //
         Cliente cliente1 = new Cliente("Juan", "García", "12345678A", 25, "NORMAL");
         Cliente cliente2 = new Cliente("Ana", "López", "23456789B", 32, "NORMAL");
@@ -185,6 +205,7 @@ public class Main {
         Sala salaEncontrada;
         Cine cineEncontrado;
         Cliente clienteEncontrado;
+        Cliente nuevoCliente;
         Proyeccion proyeccionEncontrada;
         ArrayList<Boolean> resultados = new ArrayList<>();
         int opcionElegida;
@@ -447,8 +468,17 @@ public class Main {
                         }
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
+
+                        // NO SE QUE HAY QUE MOSTRAR. SI NÚMERO TOTAL DE ASISTENTES EN CINE, EN SALA O EN PROYECCION
                     } else if (opcionElegidaSubmenu == 5) {
                         // 5. Registrar un cliente nuevo
+                        nuevoCliente = crearNuevoCliente(scanner);
+                        if (cine1.registrarCliente(nuevoCliente)) {
+                            System.out.println("Cliente registrado");
+                        } else {
+                            System.err.println("El cliente ya estaba registrado en el cine");
+                        }
+
                     }
                 } while (opcionElegidaSubmenu != 6);
             }
