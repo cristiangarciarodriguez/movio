@@ -1,5 +1,6 @@
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -258,4 +259,26 @@ public class Cine {
 
     }
 
+    public String mostrarProyeccionesPelicula(Pelicula peliculaEncontrada) {
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM");
+        ArrayList<Proyeccion> proyeccionesSala;
+        String listadoProyecciones = "";
+        boolean sinProyecciones = true;
+        for (Sala sala : salas) {
+            proyeccionesSala = sala.getProyecciones();
+            for (Proyeccion proyeccion : proyeccionesSala) {
+                if (proyeccion.getPelicula() == peliculaEncontrada) {
+                    sinProyecciones = false;
+                    listadoProyecciones += " Sesión (" + proyeccion.getInicio().toLocalDate().format(formatoFecha)
+                            + ") | Horario: " + proyeccion.getInicio().toLocalTime().format(formatoHora) + " - " + proyeccion.getFin().toLocalTime().format(formatoHora)
+                            + " | Sala: " + sala.getCodigo() + "\n";
+                }
+            }
+        }
+        if (sinProyecciones) {
+            listadoProyecciones = " No exiten proyeciones para la película " + peliculaEncontrada.getTitulo();
+        }
+        return listadoProyecciones;
+    }
 }

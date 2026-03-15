@@ -355,7 +355,10 @@ public class Main {
 
                         // 3. Ver proyecciones de una película
                     } else if (opcionElegidaSubmenu == 3) {
-
+                        peliculaEncontrada = pedirPelicula("Introduce el codigo de la pelicula deseada", cine1, scanner);
+                        if (peliculaEncontrada != null) {
+                            System.out.println(cine1.mostrarProyeccionesPelicula(peliculaEncontrada));
+                        }
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Volver al menu principal
                     }
