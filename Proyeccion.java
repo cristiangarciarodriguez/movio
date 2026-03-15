@@ -1,6 +1,7 @@
 
 import java.time.*;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class Proyeccion {
 
@@ -8,6 +9,7 @@ public class Proyeccion {
 
     private String codigo;
     private Pelicula pelicula;
+    private ArrayList<Cliente> asistentes = new ArrayList<>();
     private LocalDateTime inicio;
     private LocalDateTime fin;
 
