@@ -441,7 +441,7 @@ public class Main {
                         // 3. Ver lista de clientes en una proyección
                         proyeccionEncontrada = pedirProyeccion("Introduce la proyección donde deseas ver los asistentes", cine1, scanner);
                         if (proyeccionEncontrada != null) {
-                            System.out.println(proyeccionEncontrada.mostrarasistentes());
+                            System.out.println(proyeccionEncontrada.mostrarAsistentes());
                         } else {
                             System.err.println("La proyección no existe");
                         }
