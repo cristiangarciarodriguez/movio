@@ -250,7 +250,8 @@ public class Main {
 
         do {
             opcionElegida = leerOpcionMenu(menuPrincipal, 1, 5, scanner);
-            // ========= GESTIONAR CINE ========= //
+
+            // ====================================================== GESTIONAR CINE ============================================= //
             if (opcionElegida == 1) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionCines, 1, 2, scanner);
@@ -267,7 +268,7 @@ public class Main {
                     }
                 } while (opcionElegidaSubmenu != 2);
 
-                // ========= GESTIONAR SALAS ========= //
+                // ====================================================== GESTIONAR SALAS ====================================================== //
             } else if (opcionElegida == 2) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionSalas, 1, 5, scanner);
@@ -379,7 +380,7 @@ public class Main {
                     }
                 } while (opcionElegidaSubmenu != 5);
 
-                // ========= GESTIONAR PELÍCULAS ========= //
+                // ====================================================== GESTIONAR PELÍCULAS ====================================================== //
             } else if (opcionElegida == 3) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionPeliculas, 1, 4, scanner);
@@ -407,6 +408,8 @@ public class Main {
                         // 4. Volver al menu principal
                     }
                 } while (opcionElegidaSubmenu != 4);
+
+                // ====================================================== GESTIONAR CLIENTES ======================================================//
             } else if (opcionElegida == 4) {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionClientes, 1, 6, scanner);
@@ -441,6 +444,7 @@ public class Main {
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner);
                         resultados = cine1.cancelarAsistencia(clienteEncontrado, proyeccionEncontrada);
+
                         if (resultados.get(0)) {
                             System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido()
                                     + " en la proyección " + proyeccionEncontrada);
@@ -468,8 +472,9 @@ public class Main {
                         }
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
+                        proyeccionEncontrada = pedirProyeccion("Introduce al proyección para mostrar el total de asistentes", cine1, scanner);
+                        System.out.println("Número total de asistentes: " + proyeccionEncontrada.getAsistentes().size() + " personas");
 
-                        // NO SE QUE HAY QUE MOSTRAR. SI NÚMERO TOTAL DE ASISTENTES EN CINE, EN SALA O EN PROYECCION
                     } else if (opcionElegidaSubmenu == 5) {
                         // 5. Registrar un cliente nuevo
                         nuevoCliente = crearNuevoCliente(scanner);
