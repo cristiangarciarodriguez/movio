@@ -92,18 +92,20 @@ public class Sala {
     // [2] --> True si la proyeccion no esta repetida
     // [3] --> True si el aforo de la sala no se ha superado.
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
-        ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false,false));
+        ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false, false));
+        boolean noSeSolapa = true;
         if (!aforoCompleto(proyeccion)) {
             controlErrores.set(3, true);
             if (!proyecciones.contains(proyeccion)) {
                 controlErrores.set(2, true);
+
                 for (Proyeccion proy : proyecciones) {
-                    // si no se solapan
-                    if (!proyeccion.getInicio().isBefore(proy.getFin()) || !proy.getInicio().isBefore(proyeccion.getFin())) {
-                        controlErrores.set(1, true);
+                    if (proyeccion.getInicio().isBefore(proy.getFin()) && proy.getInicio().isBefore(proyeccion.getFin())) {
+                        noSeSolapa = false;
                     }
                 }
-                if (!controlErrores.get(1)) {
+                if (noSeSolapa) {
+                    controlErrores.set(1, true);
                     proyecciones.add(proyeccion);
                     controlErrores.set(0, true);
                 }
