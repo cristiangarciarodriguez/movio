@@ -18,5 +18,31 @@ public class Butaca {
         return cliente;
     }
 
-    
+    public boolean ocuparButaca(Cliente espectador) {
+        boolean espectadorRegistrado = false;
+        if (libre) {
+            this.cliente = espectador;
+            libre = false;
+            espectadorRegistrado = true;
+        }
+        return espectadorRegistrado;
+    }
+
+    public boolean liberarButaca() {
+        boolean liberada = false;
+        if (!libre) {
+            this.libre = true;
+            this.cliente = null;
+            liberada = true;
+        }
+        return liberada;
+    }
+
+    public boolean estaLibre() {
+        boolean disponible = false;
+        if (this.libre && this.cliente == null) {
+            disponible = true;
+        }
+        return disponible;
+    }
 }
