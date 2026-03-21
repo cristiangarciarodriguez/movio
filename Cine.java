@@ -329,11 +329,11 @@ public class Cine {
 
         if (cliente != null && proyeccion != null) {
             //Si la proyeccion tiene al cliente y no ha finalizado cancelo la asistencia
-            if (proyeccion.getAsistentes().contains(cliente) && !proyeccion.finalizada()) {
+            if (proyeccion.clienteEnProyeccion(cliente) && !proyeccion.finalizada()) {
                 proyeccion.cancelarAsistente(cliente);
             } else {
                 resultadosCancelacion.set(0, false);
-                if (!proyeccion.getAsistentes().contains(cliente)) {
+                if (proyeccion.clienteEnProyeccion(cliente)) {
                     resultadosCancelacion.set(1, false);
                 }
                 if (proyeccion.finalizada()) {
