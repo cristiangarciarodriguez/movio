@@ -6,10 +6,13 @@ import java.util.ArrayList;
 public class Proyeccion {
 
     private static int contadorProyecciones = 1;
+    private static final int FILAS = 10;
+    private static final int COLUMNAS = 20;
 
     private String codigo;
     private Pelicula pelicula;
     private ArrayList<Cliente> asistentes = new ArrayList<>();
+    private Butaca[][] butacas;
     private LocalDateTime inicio;
     private LocalDateTime fin;
 
@@ -31,6 +34,18 @@ public class Proyeccion {
         this.pelicula = pelicula;
         this.inicio = inicio;
         calcularHoraFin();
+        this.butacas = new Butaca[FILAS][COLUMNAS];
+        inicializarButacas();
+    }
+
+    private void inicializarButacas() {
+        for (int i = 0; i < this.FILAS; i++) {
+            for (int j = 0; j < this.COLUMNAS; j++) {
+                char letra = (char) ('A' + j);
+                String codigoButaca = (i + 1 + "" + letra);
+                this.butacas[i][j] = new Butaca(codigoButaca);
+            }
+        }
     }
 
     public String getCodigo() {
@@ -84,10 +99,12 @@ public class Proyeccion {
                 + "-----------------------------";
     }
 
+    // ========== MÉTODOS ========== //
     public boolean registrarAsistente(Cliente cliente) {
         boolean registrado = false;
         if (!asistentes.contains(cliente)) {
             asistentes.add(cliente);
+            registrado = true;
         }
         return registrado;
     }
