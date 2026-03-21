@@ -420,22 +420,23 @@ public class Main {
 
                         if (proyeccionEncontrada != null
                                 && !proyeccionEncontrada.finalizada()
-                                && cine1.comprobarAforoProyeccion(proyeccionEncontrada).equalsIgnoreCase("Libre")
+                                && proyeccionEncontrada.aforoCompleto()
                                 && clienteEncontrado != null) {
                             proyeccionEncontrada.registrarAsistente(clienteEncontrado);
                             System.out.println("Cliente: " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " registrado con éxito");
                         } else {
-                            if (proyeccionEncontrada == null) {
-                                System.err.println("Proyección no encontrada");
-                            }
-                            if (proyeccionEncontrada.finalizada()) {
-                                System.err.println("La proyección ya ha finalizado");
-                            }
-                            if (cine1.comprobarAforoProyeccion(proyeccionEncontrada).equalsIgnoreCase("Completo")) {
-                                System.err.println("Aforo completo, no hay asientos disponibles");
-                            }
                             if (clienteEncontrado == null) {
                                 System.err.println("Cliente no encontrado");
+                            }
+                            if (proyeccionEncontrada == null) {
+                                System.err.println("Proyección no encontrada");
+                            } else {
+                                if (proyeccionEncontrada.finalizada()) {
+                                    System.err.println("La proyección ya ha finalizado");
+                                }
+                                if (proyeccionEncontrada.aforoCompleto()) {
+                                    System.err.println("Aforo completo, no hay butacas disponibles");
+                                }
                             }
                         }
 
