@@ -102,12 +102,12 @@ public class Proyeccion {
     // ========== MÉTODOS ========== //
     public boolean registrarAsistente(Cliente cliente) {
         boolean registrado = false;
-
         if (!clienteEnProyeccion(cliente)) {
+            Butaca butacaActual;
             for (int i = 0; i < butacas.length && !registrado; i++) {
 
                 for (int j = 0; j < butacas[i].length && !registrado; j++) {
-                    Butaca butacaActual = butacas[i][j];
+                    butacaActual = butacas[i][j];
 
                     if (butacaActual.ocuparButaca(cliente)) {
                         registrado = true;
@@ -129,24 +129,27 @@ public class Proyeccion {
 
     public boolean cancelarAsistente(Cliente cliente) {
         boolean cancelado = false;
-        if (asistentes.contains(cliente)) {
-            asistentes.remove(cliente);
-            cancelado = true;
+        Butaca butacaCliente = buscarButacaCliente(cliente);
+        if (butacaCliente != null) {
+            butacaCliente.liberarButaca();
         }
         return cancelado;
     }
 
     public String mostrarAsistentes() {
         String listaAsistentes = "";
-        if (asistentes.isEmpty()) {
+        if (estaVacia()) {
             listaAsistentes = "No hay asistentes en la proyección";
         } else {
-            for (Cliente cliente : asistentes) {
-                listaAsistentes += " - " + cliente.getNombre() + " " + cliente.getApellido();
+            for (Butaca[] fila : butacas) {
+                for (Butaca butaca : fila) {
+                    if (!butaca.estaLibre()) {
+                        listaAsistentes += " - " + butaca.getCliente().getNombre() + " " + butaca.getCliente().getApellido();
+                    }
+                }
             }
         }
         return listaAsistentes;
-
     }
 
     public boolean clienteEnProyeccion(Cliente cliente) {
@@ -161,16 +164,46 @@ public class Proyeccion {
         return estaRegistrado;
     }
 
+    public Butaca buscarButacaCliente(Cliente cliente) {
+        Butaca butaca = null;
+        if (clienteEnProyeccion(cliente)) {
+            boolean butacaEncontrada = false;
+            for (int i = 0; i < butacas.length && !butacaEncontrada; i++) {
+                for (int j = 0; j < butacas[i].length && !butacaEncontrada; j++) {
+
+                    if (butacas[i][j].getCliente() != null && butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
+                        butacaEncontrada = true;
+                        butaca = butacas[i][j];
+                    }
+                }
+            }
+        }
+        return butaca;
+    }
+
     public boolean aforoCompleto() {
         boolean proyeccionCompleta = true;
         for (int i = 0; i < butacas.length && proyeccionCompleta; i++) {
             for (int j = 0; j < butacas[i].length && proyeccionCompleta; j++) {
                 Butaca butacaActual = butacas[i][j];
-                if (butacaActual.libre) {
+                if (butacaActual.estaLibre()) {
                     proyeccionCompleta = false;
                 }
             }
         }
         return proyeccionCompleta;
+    }
+
+    public boolean estaVacia() {
+        boolean vacia = true;
+        for (int i = 0; i < butacas.length && vacia; i++) {
+            for (int j = 0; j < butacas[i].length && vacia; j++) {
+                Butaca butacaActual = butacas[i][j];
+                if (!butacaActual.estaLibre()) {
+                    vacia = false;
+                }
+            }
+        }
+        return vacia;
     }
 }
