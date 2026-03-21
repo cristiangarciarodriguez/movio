@@ -1,9 +1,9 @@
 
 public class Butaca {
 
-    String codigo;
-    boolean libre;
-    Cliente cliente;
+    private String codigo;
+    private boolean libre;
+    private Cliente cliente;
 
     public Butaca(String codigo) {
         this.codigo = codigo;
@@ -16,6 +16,10 @@ public class Butaca {
 
     public Cliente getCliente() {
         return cliente;
+    }
+
+    public boolean estaLibre() {
+        return libre;
     }
 
     public boolean ocuparButaca(Cliente espectador) {
@@ -38,11 +42,11 @@ public class Butaca {
         return liberada;
     }
 
-    public boolean estaLibre() {
-        boolean disponible = false;
-        if (this.libre && this.cliente == null) {
-            disponible = true;
-        }
-        return disponible;
-    }
+    // public boolean estaLibre() {
+    //     boolean disponible = false;
+    //     if (this.libre && this.cliente == null) {
+    //         disponible = true;
+    //     }
+    //     return disponible;
+    // }
 }
