@@ -6,8 +6,8 @@ import java.util.ArrayList;
 public class Proyeccion {
 
     private static int contadorProyecciones = 1;
-    private static final int FILAS = 10;
-    private static final int COLUMNAS = 20;
+    private final int FILAS = 10;
+    private final int COLUMNAS = 20;
 
     private String codigo;
     private Pelicula pelicula;
@@ -102,9 +102,18 @@ public class Proyeccion {
     // ========== MÉTODOS ========== //
     public boolean registrarAsistente(Cliente cliente) {
         boolean registrado = false;
-        if (!asistentes.contains(cliente)) {
-            asistentes.add(cliente);
-            registrado = true;
+
+        if (!clienteEnProyeccion(cliente)) {
+            for (int i = 0; i < butacas.length && !registrado; i++) {
+
+                for (int j = 0; j < butacas[i].length && !registrado; j++) {
+                    Butaca butacaActual = butacas[i][j];
+
+                    if (butacaActual.ocuparButaca(cliente)) {
+                        registrado = true;
+                    }
+                }
+            }
         }
         return registrado;
     }
@@ -138,5 +147,30 @@ public class Proyeccion {
         }
         return listaAsistentes;
 
+    }
+
+    public boolean clienteEnProyeccion(Cliente cliente) {
+        boolean estaRegistrado = false;
+        for (int i = 0; i < butacas.length && !estaRegistrado; i++) {
+            for (int j = 0; j < butacas[i].length && !estaRegistrado; j++) {
+                if (butacas[i][j].getCliente() != null && butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
+                    estaRegistrado = true;
+                }
+            }
+        }
+        return estaRegistrado;
+    }
+
+    public boolean aforoCompleto() {
+        boolean proyeccionCompleta = true;
+        for (int i = 0; i < butacas.length && proyeccionCompleta; i++) {
+            for (int j = 0; j < butacas[i].length && proyeccionCompleta; j++) {
+                Butaca butacaActual = butacas[i][j];
+                if (butacaActual.libre) {
+                    proyeccionCompleta = false;
+                }
+            }
+        }
+        return proyeccionCompleta;
     }
 }
