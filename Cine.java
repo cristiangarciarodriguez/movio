@@ -26,7 +26,7 @@ public class Cine {
     }
 
     /**
-     * Constructor Cine con salas y peliculas ya agregadas
+     * Constructor Cine con salas, peliculas y clientes iniciales
      *
      * @param nombre
      * @param ciudad
@@ -34,10 +34,11 @@ public class Cine {
      * @param salas
      * @param peliculas
      */
-    public Cine(String nombre, String ciudad, String pais, ArrayList<Sala> salas, ArrayList<Pelicula> peliculas) {
+    public Cine(String nombre, String ciudad, String pais, ArrayList<Sala> salas, ArrayList<Pelicula> peliculas, ArrayList<Cliente> clientes) {
         this(nombre, ciudad, pais);
         this.salas = salas;
         this.peliculas = peliculas;
+        this.clientes = clientes;
     }
 
     public String getNombre() {
@@ -95,7 +96,7 @@ public class Cine {
                 + salas;
     }
 
-    // Agregar sala
+    // ========== MÉTODOS ========== //
     public boolean agregarSala(Sala sala) {
         boolean salaAgregada = true;
         for (Sala s : salas) {
@@ -122,7 +123,6 @@ public class Cine {
         return clienteAgregado;
     }
 
-    // Añadir pelicula al cine ()
     public boolean agregarPelicula(Pelicula pelicula) {
         boolean peliculaAgregada = true;
         for (Pelicula p : peliculas) {
@@ -297,6 +297,7 @@ public class Cine {
     public String mostrarProyeccionesPelicula(Pelicula peliculaEncontrada) {
         DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
         DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM");
+
         ArrayList<Proyeccion> proyeccionesSala;
         String listadoProyecciones = "";
         boolean sinProyecciones = true;
@@ -315,16 +316,6 @@ public class Cine {
             listadoProyecciones = " No exiten proyeciones para la película " + peliculaEncontrada.getTitulo();
         }
         return listadoProyecciones;
-    }
-
-    public String comprobarAforoProyeccion(Proyeccion proyeccion) {
-        String aforo = "Libre";
-        for (Sala sala : salas) {
-            if (sala.aforoCompleto(proyeccion)) {
-                aforo = "Completo";
-            }
-        }
-        return aforo;
     }
 
     // Posicion [0] --> true si se ha cancelado la asistencia con éxito.
