@@ -148,9 +148,11 @@ public class Cine {
 
     public Sala buscarSalaCodigo(String codigo) {
         Sala encontrada = null;
-        for (Sala sala : salas) {
-            if (sala.getCodigo().equalsIgnoreCase(codigo)) {
-                encontrada = sala;
+        if (!salas.isEmpty()) {
+            for (Sala sala : salas) {
+                if (sala.getCodigo().equalsIgnoreCase(codigo)) {
+                    encontrada = sala;
+                }
             }
         }
         return encontrada;
@@ -235,22 +237,19 @@ public class Cine {
     // Si no se puede cancelar:
     // Posicion [1] --> false si la proyeccion no está en ninguna sala.
     // Posicion [2] --> false si la proyeccion ya ha finalizado.
-    public ArrayList<Boolean> cancelarProyeccionCodigo(String codigoProyeccion) {
+    public ArrayList<Boolean> cancelarProyeccion(Proyeccion proyeccionAEliminar) {
         ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false, false));
         Sala salaConProyeccion = null;
-        Proyeccion proyeccionAEliminar = null;
-        LocalDateTime ahora = LocalDateTime.now();
 
         for (Sala sala : salas) {
-            if (sala.buscarProyeccionCodigo(codigoProyeccion) != null) {
-                proyeccionAEliminar = sala.buscarProyeccionCodigo(codigoProyeccion);
+            if (sala.contieneProyeccion(proyeccionAEliminar)) {
                 salaConProyeccion = sala;
                 resultadosCancelacion.set(1, true);
             }
         }
 
         if (salaConProyeccion != null && proyeccionAEliminar != null) {
-            if (proyeccionAEliminar.getFin().isAfter(ahora)) {
+            if (proyeccionAEliminar.finalizada()) {
                 resultadosCancelacion.set(2, true);
                 salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
                 resultadosCancelacion.set(0, true);
