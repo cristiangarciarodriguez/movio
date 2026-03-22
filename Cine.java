@@ -90,6 +90,10 @@ public class Cine {
         this.peliculas = peliculas;
     }
 
+    public ArrayList<Cliente> getClientes() {
+        return clientes;
+    }
+
     @Override
     public String toString() {
         return nombre.toUpperCase() + "\nCiudad: " + ciudad + "Pais: " + pais + ", Codigo: " + codigo + ", Salas: "
@@ -349,5 +353,16 @@ public class Cine {
             }
         }
         return resultadosCancelacion;
+    }
+
+    public String listarClientes() {
+        String resultado = "";
+
+        for (Cliente cliente : clientes) {
+            resultado += cliente.getNombre() + " " + cliente.getApellido()
+                    + " | DNI: " + cliente.getDni() + "\n";
+        }
+
+        return resultado;
     }
 }
