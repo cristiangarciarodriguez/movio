@@ -12,7 +12,6 @@ public class Proyeccion {
 
     private String codigo;
     private Pelicula pelicula;
-    private ArrayList<Cliente> asistentes = new ArrayList<>();
     private Butaca[][] butacas;
     private LocalDateTime inicio;
     private LocalDateTime fin;
@@ -81,10 +80,6 @@ public class Proyeccion {
 
     private void calcularHoraFin() {
         fin = inicio.plusMinutes(pelicula.getDuracion());
-    }
-
-    public ArrayList<Cliente> getAsistentes() {
-        return asistentes;
     }
 
     @Override
