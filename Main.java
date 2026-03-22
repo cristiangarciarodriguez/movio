@@ -83,6 +83,7 @@ public class Main {
     }
 
     public static Sala pedirSala(String mensaje, Cine cine, Scanner sc) {
+        System.out.println(cine.listarSalas());
         imprimirMensaje(mensaje);
         String codigoSala = sc.nextLine();
         Sala salaBuscada = cine.buscarSalaCodigo(codigoSala);
@@ -90,6 +91,7 @@ public class Main {
     }
 
     public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner sc) {
+        System.out.println(cine.listarPeliculas());
         imprimirMensaje(mensaje);
         String codigoPelicula = sc.nextLine();
         Pelicula peliculaBuscada = cine.buscarPeliculaCodigo(codigoPelicula);
@@ -97,6 +99,7 @@ public class Main {
     }
 
     public static Proyeccion pedirProyeccion(String mensaje, Cine cine, Scanner sc) {
+        System.out.println(cine.listarProyecciones());
         imprimirMensaje(mensaje);
         String codigoProyeccion = sc.nextLine();
         Proyeccion proyeccionBuscada = cine.buscarProyeccion(codigoProyeccion);
@@ -104,6 +107,7 @@ public class Main {
     }
 
     private static Cliente pedirDniCliente(String mensaje, Cine cine, Scanner sc) {
+        System.out.println(cine.listarClientes());
         imprimirMensaje(mensaje);
         String dniCliente = sc.nextLine();
         Cliente clienteBuscado = cine.buscarClienteDni(dniCliente);
@@ -246,7 +250,6 @@ public class Main {
                 5. Registrar un cliente nuevo
                 6. Volver al menu principal
                 """;
-
         do {
             opcionElegida = leerOpcionMenu(menuPrincipal, 1, 5, scanner);
 
@@ -263,7 +266,7 @@ public class Main {
                         // } else {
                         //     System.err.println(" Cine no encontrado");
                         // }
-                        cine1.mostrarDetalles();
+                        System.out.println(cine1.mostrarDetalles());
                     }
                 } while (opcionElegidaSubmenu != 2);
 
@@ -370,10 +373,12 @@ public class Main {
                                 System.out.println(" Proyección con código " + proyeccionEncontrada.getCodigo() + ": Cancelada");
                             } else {
                                 System.err.println("Proyección no cancelada por el siguiente motivo:");
-                                if (!resultados.get(1)) {
+
+                                if (!resultados.get(3)) {
+                                    System.err.println("  - La proyección no exite en cine " + cineEncontrado.getNombre());
+                                } else if (!resultados.get(1)) {
                                     System.err.println("  - Proyección no disponible en cine " + cineEncontrado.getNombre());
-                                }
-                                if (!resultados.get(2)) {
+                                } else if (!resultados.get(2)) {
                                     System.err.println("  - Proyección ya finalizada");
                                 }
                             }
@@ -419,7 +424,6 @@ public class Main {
                     // 1. Registrar cliente en una proyección
 
                     if (opcionElegidaSubmenu == 1) {
-                        System.out.println(cine1.listarClientes());
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente a registrar", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección deseada", cine1, scanner);
 
@@ -469,7 +473,6 @@ public class Main {
 
                     } else if (opcionElegidaSubmenu == 2) {
                         // 2. Cancelar asistencia
-                        System.out.println(cine1.listarClientes());
 
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner);
@@ -496,6 +499,7 @@ public class Main {
                         // 3. Ver lista de clientes en una proyección
                         proyeccionEncontrada = pedirProyeccion("Introduce la proyección donde deseas ver los asistentes", cine1, scanner);
                         if (proyeccionEncontrada != null) {
+                            System.out.println(proyeccionEncontrada.visualizarButacas());
                             System.out.println(proyeccionEncontrada.mostrarAsistentes());
                         } else {
                             System.err.println("La proyección no existe");
@@ -503,6 +507,7 @@ public class Main {
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
                         proyeccionEncontrada = pedirProyeccion("Introduce al proyección para mostrar el total de asistentes", cine1, scanner);
+                        System.out.println(proyeccionEncontrada.visualizarButacas());
                         System.out.println("Número total de asistentes: " + proyeccionEncontrada.contarAsistentes() + " personas");
 
                     } else if (opcionElegidaSubmenu == 5) {
