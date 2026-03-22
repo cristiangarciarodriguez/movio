@@ -373,7 +373,7 @@ public class Main {
                         cineEncontrado = cine1;
                         if (cineEncontrado != null) {
                             proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección que deseas cancelar", cineEncontrado, scanner);
-                            
+
                             resultados = cine1.cancelarProyeccion(proyeccionEncontrada);
 
                             if (resultados.get(0)) {
@@ -402,9 +402,9 @@ public class Main {
                         System.out.println(cine1.listarPeliculas());
                         System.out.println(cine2.listarPeliculas());
 
-                        // 2. Ver detalles de una película
                     } else if (opcionElegidaSubmenu == 2) {
-                        peliculaEncontrada = pedirPelicula("Introduce el codigo de la pelicula deseada", cine1, scanner);
+                        // 2. Ver detalles de una película
+                        peliculaEncontrada = pedirPelicula("Introduce el código de la película deseada", cine1, scanner);
                         if (peliculaEncontrada != null) {
                             System.out.println(peliculaEncontrada.detallePelicula());
                         } else {
@@ -413,7 +413,7 @@ public class Main {
 
                         // 3. Ver proyecciones de una película
                     } else if (opcionElegidaSubmenu == 3) {
-                        peliculaEncontrada = pedirPelicula("Introduce el codigo de la pelicula deseada", cine1, scanner);
+                        peliculaEncontrada = pedirPelicula("Introduce el código de la película deseada", cine1, scanner);
                         if (peliculaEncontrada != null) {
                             System.out.println(cine1.mostrarProyeccionesPelicula(peliculaEncontrada));
                         }
@@ -427,6 +427,7 @@ public class Main {
                 do {
                     opcionElegidaSubmenu = leerOpcionMenu(menuGestionClientes, 1, 6, scanner);
                     // 1. Registrar cliente en una proyección
+
                     if (opcionElegidaSubmenu == 1) {
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente a registrar", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección deseada", cine1, scanner);
@@ -435,14 +436,17 @@ public class Main {
                                 && !proyeccionEncontrada.finalizada()
                                 && !proyeccionEncontrada.aforoCompleto()
                                 && clienteEncontrado != null) {
-
+                            // Si hay proyeccion, no ha finalizado, el aforo no está completo y el cliente existe, pido la butaca para asiganrlo.
                             butacaEncontrada = pedirButaca("Introduce el código de la butaca donde registrar al cliente", proyeccionEncontrada, scanner);
 
                             if (butacaEncontrada != null) {
                                 resultados = proyeccionEncontrada.registrarAsistenteEnButaca(clienteEncontrado, butacaEncontrada);
+
                                 if (resultados.get(0)) {
+                                    //Si registro al cliente, muestro mensaje de éxito
                                     System.out.println("Cliente: " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " registrado con éxito");
                                 } else {
+// Gestión y información de todos los errores posibles en esta opción del menú
                                     if (!resultados.get(1)) {
                                         System.err.println("El cliente ya estaba registrado en la proyeccion");
                                     } else if (!resultados.get(3)) {
@@ -506,7 +510,7 @@ public class Main {
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
                         proyeccionEncontrada = pedirProyeccion("Introduce al proyección para mostrar el total de asistentes", cine1, scanner);
-                        System.out.println("Número total de asistentes: " + proyeccionEncontrada.getAsistentes().size() + " personas");
+                        System.out.println("Número total de asistentes: " + proyeccionEncontrada.contarAsistentes() + " personas");
 
                     } else if (opcionElegidaSubmenu == 5) {
                         // 5. Registrar un cliente nuevo
