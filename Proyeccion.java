@@ -121,22 +121,22 @@ public class Proyeccion {
 
     public ArrayList<Boolean> registrarAsistenteEnButaca(Cliente cliente, Butaca butaca) {
 
-        ArrayList<Boolean> resultado = new ArrayList<>(Arrays.asList(false, false, false));
+        ArrayList<Boolean> resultado = new ArrayList<>(Arrays.asList(false, false, false, false));
 
         // [0] → True si registro correcto
         // [1] → True si cliente NO está en la proyección
         // [2] → True si butaca libre
+        // [3] → False si el aforo está completo
         if (!clienteEnProyeccion(cliente)) {
             resultado.set(1, true);
-        }
 
-        if (butaca.estaLibre()) {
-            resultado.set(2, true);
-        }
-
-        if (resultado.get(1) && resultado.get(2)) {
-            butaca.ocuparButaca(cliente);
-            resultado.set(0, true);
+            if (!aforoCompleto()) {
+                resultado.set(3, true);
+                if (butaca.ocuparButaca(cliente)) {
+                    resultado.set(2, true);
+                    resultado.set(0, true);
+                }
+            }
         }
 
         return resultado;
@@ -246,5 +246,31 @@ public class Proyeccion {
             }
         }
         return butaca;
+    }
+
+    public String visualizarButacas() {
+        String letrasColumnas = "    ";
+        for (int j = 0; j < butacas[0].length; j++) {
+            char letra = (char) ('A' + j);
+            letrasColumnas += letra + "   ";
+        }
+        String matriz = letrasColumnas + "\n\n";
+        for (int i = 0; i < butacas.length; i++) {
+            if ((i + 1) >= 10) {
+                matriz += (i + 1) + " ";
+            } else {
+                matriz += (i + 1) + "  ";
+            }
+            for (int j = 0; j < butacas[i].length; j++) {
+                Butaca butacaActual = butacas[i][j];
+                if (butacaActual.estaLibre()) {
+                    matriz += "[O] ";
+                } else {
+                    matriz += "[X] ";
+                }
+            }
+            matriz += "\n\n";
+        }
+        return matriz;
     }
 }
