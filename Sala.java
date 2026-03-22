@@ -8,11 +8,9 @@ public class Sala {
     private static int contadorSalas = 1;
 
     private String codigo;
-    private int capacidadMaxima;
     private ArrayList<Proyeccion> proyecciones = new ArrayList<>();
 
-    public Sala(int capacidadMaxima) {
-        this.capacidadMaxima = capacidadMaxima;
+    public Sala() {
         generarCodigo();
     }
 
@@ -25,16 +23,12 @@ public class Sala {
         contadorSalas++;
     }
 
-    public int getCapacidadMaxima() {
-        return capacidadMaxima;
-    }
-
-    public void setCapacidadMaxima(int capacidadMaxima) {
-        this.capacidadMaxima = capacidadMaxima;
-    }
-
     public ArrayList<Proyeccion> getProyecciones() {
         return proyecciones;
+    }
+
+    public int getCapacidadMaxima() {
+        return Proyeccion.FILAS * Proyeccion.COLUMNAS;
     }
 
     public void setProyecciones(ArrayList<Proyeccion> proyecciones) {
@@ -45,11 +39,12 @@ public class Sala {
     public String toString() {
 
         return "\n===== SALA " + codigo + " =====\n"
-                + "Capacidad máxima: " + capacidadMaxima + "\n"
+                + "Capacidad máxima: " + getCapacidadMaxima() + "\n"
                 + "Proyecciones: " + proyecciones + "\n"
                 + "================";
     }
 
+    // ========== MÉTODOS ========== //
     /**
      * Metodo que permite buscar una proyeccion por su codigo dentro de una sala
      *
@@ -66,14 +61,14 @@ public class Sala {
         return encontrada;
     }
 
-    public Proyeccion buscarProyeccion(Proyeccion proyeccionBuscada) {
-        Proyeccion encontrada = null;
+    public boolean contieneProyeccion(Proyeccion proyeccionBuscada) {
+        boolean existe = false;
         for (Proyeccion proyeccion : proyecciones) {
             if (proyeccionBuscada.getCodigo().equalsIgnoreCase(proyeccion.getCodigo())) {
-                encontrada = proyeccion;
+                existe = true;
             }
         }
-        return encontrada;
+        return existe;
     }
 
     /**
@@ -94,8 +89,10 @@ public class Sala {
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
         ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false, false));
         boolean noSeSolapa = true;
-        if (!aforoCompleto(proyeccion)) {
+
+        if (!proyeccion.aforoCompleto()) {
             controlErrores.set(3, true);
+
             if (!proyecciones.contains(proyeccion)) {
                 controlErrores.set(2, true);
 
@@ -151,33 +148,13 @@ public class Sala {
     public boolean estaDisponible() {
         LocalDateTime ahora = LocalDateTime.now();
         boolean disponible = true;
-
-        for (Proyeccion proyeccion : proyecciones) {
-            if (ahora.isAfter(proyeccion.getInicio()) && ahora.isBefore(proyeccion.getFin())) {
-                disponible = false;
+        if (!proyecciones.isEmpty()) {
+            for (Proyeccion proyeccion : proyecciones) {
+                if (ahora.isAfter(proyeccion.getInicio()) && ahora.isBefore(proyeccion.getFin())) {
+                    disponible = false;
+                }
             }
         }
         return disponible;
-    }
-
-    /**
-     * Comprueba si el aforo de la sala para una proyección determinada está
-     * completo.
-     *
-     * El método compara el número de asistentes registrados en la proyección
-     * con la capacidad máxima de la sala. Si el número de asistentes es mayor o
-     * igual a la capacidad máxima, se considera que el aforo está completo.
-     *
-     * @param proyeccion Proyección cuya lista de asistentes se quiere
-     * comprobar.
-     * @return {@code true} si la sala ha alcanzado o superado su capacidad
-     * máxima, {@code false} si aún quedan plazas disponibles.
-     */
-    public boolean aforoCompleto(Proyeccion proyeccion) {
-        boolean salaCompleta = false;
-        if (proyeccion.getAsistentes().size() >= capacidadMaxima) {
-            salaCompleta = true;
-        }
-        return salaCompleta;
     }
 }
