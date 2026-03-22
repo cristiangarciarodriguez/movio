@@ -148,59 +148,49 @@ public class Main {
         cines.add(cine1);
         cines.add(cine2);
 
-        // ======== Peliculas ========== //
-        Pelicula peli1 = new Pelicula("Matrix", 136, 16, "Ciencia ficción");
-        Pelicula peli2 = new Pelicula("Inception", 148, 12, "Ciencia ficción");
-        Pelicula peli3 = new Pelicula("El Señor de los Anillos", 178, 12, "Fantasía");
-        Pelicula peli4 = new Pelicula("Origen", 150, 12, "Acción");
+        // ======== FAKER ========== //
+        Faker.cargarDatos(cine1);
 
-        cine1.agregarPelicula(peli1);
-        cine1.agregarPelicula(peli2);
-        cine1.agregarPelicula(peli3);
-        cine1.agregarPelicula(peli4);
-
-        // ======== Salas ========== //
-        Sala sala1 = new Sala();
-        Sala sala2 = new Sala();
-        Sala sala3 = new Sala();
-
-        cine1.agregarSala(sala1);
-        cine1.agregarSala(sala2);
-        cine1.agregarSala(sala3);
-
-        // ======== Proyecciones ========== //
-        Proyeccion proyeccion1 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 18, 0));
-        Proyeccion proyeccion2 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 19, 0)); // se solapa con la 1
-        Proyeccion proyeccion3 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 21, 0)); // no se solapa
-        Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
-        Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
-        Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
-
-        sala1.aniadirProyeccion(proyeccion1);
-        sala1.aniadirProyeccion(proyeccion2);
-        sala1.aniadirProyeccion(proyeccion3);
-        sala2.aniadirProyeccion(proyeccion4);
-        sala3.aniadirProyeccion(proyeccion6);
-
-        // ======== Clientes ========== //
-        Cliente cliente1 = new Cliente("Juan", "García", "12345678A", 25, "NORMAL");
-        Cliente cliente2 = new Cliente("Ana", "López", "23456789B", 32, "NORMAL");
-        Cliente cliente3 = new Cliente("Carlos", "Martínez", "34567890C", 14, "INFANTIL");
-        Cliente cliente4 = new Cliente("Lucía", "Fernández", "45678901D", 67, "SENIOR");
-        Cliente cliente5 = new Cliente("Pedro", "Sánchez", "56789012E", 40, "DISCAPACIDAD");
-        cine1.registrarCliente(cliente1);
-        cine1.registrarCliente(cliente2);
-        cine1.registrarCliente(cliente3);
-        cine1.registrarCliente(cliente4);
-
-        proyeccion6.registrarAsistente(cliente4);
-        System.out.println(proyeccion6.visualizarButacas());
-
-        // Pruebas iniciales
-        // System.out.println(peli1);
-        // System.out.println(proyeccion1);
-        // System.out.println(sala1);
-        // System.out.println(LocalDateTime.now());
+        // // ======== Peliculas ========== //
+        // Pelicula peli1 = new Pelicula("Matrix", 136, 16, "Ciencia ficción");
+        // Pelicula peli2 = new Pelicula("Inception", 148, 12, "Ciencia ficción");
+        // Pelicula peli3 = new Pelicula("El Señor de los Anillos", 178, 12, "Fantasía");
+        // Pelicula peli4 = new Pelicula("Origen", 150, 12, "Acción");
+        // cine1.agregarPelicula(peli1);
+        // cine1.agregarPelicula(peli2);
+        // cine1.agregarPelicula(peli3);
+        // cine1.agregarPelicula(peli4);
+        // // ======== Salas ========== //
+        // Sala sala1 = new Sala();
+        // Sala sala2 = new Sala();
+        // Sala sala3 = new Sala();
+        // cine1.agregarSala(sala1);
+        // cine1.agregarSala(sala2);
+        // cine1.agregarSala(sala3);
+        // // ======== Proyecciones ========== //
+        // Proyeccion proyeccion1 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 18, 0));
+        // Proyeccion proyeccion2 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 19, 0)); // se solapa con la 1
+        // Proyeccion proyeccion3 = new Proyeccion(peli3, LocalDateTime.of(2026, 3, 8, 21, 0)); // no se solapa
+        // Proyeccion proyeccion4 = new Proyeccion(peli1, LocalDateTime.of(2026, 3, 8, 17, 30));
+        // Proyeccion proyeccion5 = new Proyeccion(peli2, LocalDateTime.of(2026, 3, 8, 20, 30));
+        // Proyeccion proyeccion6 = new Proyeccion(peli3, LocalDateTime.now());
+        // sala1.aniadirProyeccion(proyeccion1);
+        // sala1.aniadirProyeccion(proyeccion2);
+        // sala1.aniadirProyeccion(proyeccion3);
+        // sala2.aniadirProyeccion(proyeccion4);
+        // sala3.aniadirProyeccion(proyeccion6);
+        // // ======== Clientes ========== //
+        // Cliente cliente1 = new Cliente("Juan", "García", "12345678A", 25, "NORMAL");
+        // Cliente cliente2 = new Cliente("Ana", "López", "23456789B", 32, "NORMAL");
+        // Cliente cliente3 = new Cliente("Carlos", "Martínez", "34567890C", 14, "INFANTIL");
+        // Cliente cliente4 = new Cliente("Lucía", "Fernández", "45678901D", 67, "SENIOR");
+        // Cliente cliente5 = new Cliente("Pedro", "Sánchez", "56789012E", 40, "DISCAPACIDAD");
+        // cine1.registrarCliente(cliente1);
+        // cine1.registrarCliente(cliente2);
+        // cine1.registrarCliente(cliente3);
+        // cine1.registrarCliente(cliente4);
+        // proyeccion6.registrarAsistente(cliente4);
+        // System.out.println(proyeccion6.visualizarButacas());
         // ========  M E N U   O P C I O N E S  ========== //
         final int TODOSPUBLICOS = 0;
         final int MAYORES_7 = 7;
@@ -429,6 +419,7 @@ public class Main {
                     // 1. Registrar cliente en una proyección
 
                     if (opcionElegidaSubmenu == 1) {
+                        System.out.println(cine1.listarClientes());
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente a registrar", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección deseada", cine1, scanner);
 
@@ -478,6 +469,8 @@ public class Main {
 
                     } else if (opcionElegidaSubmenu == 2) {
                         // 2. Cancelar asistencia
+                        System.out.println(cine1.listarClientes());
+
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner);
                         resultados = cine1.cancelarAsistencia(clienteEncontrado, proyeccionEncontrada);
