@@ -100,6 +100,20 @@ public class Cine {
                 + salas;
     }
 
+    public String listarProyecciones() {
+        String resultado = "";
+
+        for (Sala sala : salas) {
+            resultado += "=== Sala " + sala.getCodigo() + " ===\n";
+
+            for (Proyeccion proyeccion : sala.getProyecciones()) {
+                resultado += "- " + proyeccion.toStringLinea() + "\n";
+            }
+            resultado += "\n";
+        }
+        return resultado;
+    }
+
     // ========== MÉTODOS ========== //
     public boolean agregarSala(Sala sala) {
         boolean salaAgregada = true;
@@ -241,24 +255,30 @@ public class Cine {
     // Si no se puede cancelar:
     // Posicion [1] --> false si la proyeccion no está en ninguna sala.
     // Posicion [2] --> false si la proyeccion ya ha finalizado.
+    // Posicion [3] --> false si la proyeccion no exite.
     public ArrayList<Boolean> cancelarProyeccion(Proyeccion proyeccionAEliminar) {
-        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false, false));
+        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, false, false, false));
         Sala salaConProyeccion = null;
 
-        for (Sala sala : salas) {
-            if (sala.contieneProyeccion(proyeccionAEliminar)) {
-                salaConProyeccion = sala;
-                resultadosCancelacion.set(1, true);
+        if (proyeccionAEliminar != null) {
+            resultadosCancelacion.set(3, true);
+
+            for (Sala sala : salas) {
+                if (sala.contieneProyeccion(proyeccionAEliminar)) {
+                    salaConProyeccion = sala;
+                    resultadosCancelacion.set(1, true);
+                }
+            }
+
+            if (salaConProyeccion != null) {
+                if (!proyeccionAEliminar.finalizada()) {
+                    resultadosCancelacion.set(2, true);
+                    salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
+                    resultadosCancelacion.set(0, true);
+                }
             }
         }
 
-        if (salaConProyeccion != null && proyeccionAEliminar != null) {
-            if (proyeccionAEliminar.finalizada()) {
-                resultadosCancelacion.set(2, true);
-                salaConProyeccion.eliminarProyeccion(proyeccionAEliminar);
-                resultadosCancelacion.set(0, true);
-            }
-        }
         return resultadosCancelacion;
     }
 
@@ -288,7 +308,7 @@ public class Cine {
         String listadoPeliculas = "PELICULAS CINE " + nombre.toUpperCase() + "\n";
         if (!peliculas.isEmpty()) {
             for (Pelicula pelicula : peliculas) {
-                listadoPeliculas += " - " + pelicula.getTitulo() + "\n";
+                listadoPeliculas += " - " + "(" + pelicula.getCodigo() + ") " + pelicula.getTitulo() + "\n";
             }
         } else {
             listadoPeliculas = " No hay peliculas registradas en cine " + nombre;
@@ -309,7 +329,7 @@ public class Cine {
             for (Proyeccion proyeccion : proyeccionesSala) {
                 if (proyeccion.getPelicula() == peliculaEncontrada) {
                     sinProyecciones = false;
-                    listadoProyecciones += " Sesión (" + proyeccion.getInicio().toLocalDate().format(formatoFecha)
+                    listadoProyecciones += proyeccion.getCodigo() + " | Sesión (" + proyeccion.getInicio().toLocalDate().format(formatoFecha)
                             + ") | Horario: " + proyeccion.getInicio().toLocalTime().format(formatoHora) + " - " + proyeccion.getFin().toLocalTime().format(formatoHora)
                             + " | Sala: " + sala.getCodigo() + "\n";
                 }
