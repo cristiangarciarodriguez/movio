@@ -95,7 +95,14 @@ public class Proyeccion {
                 + "-----------------------------";
     }
 
+    public String toStringLinea() {
+        DateTimeFormatter formatoHoras = DateTimeFormatter.ofPattern("HH:mm");
+
+        return codigo + " | " + pelicula.getTitulo() + " | "
+                + inicio.format(formatoHoras) + "-" + fin.format(formatoHoras);
+    }
     // ========== MÉTODOS ========== //
+
     public boolean registrarAsistente(Cliente cliente) {
         boolean registrado = false;
         if (!clienteEnProyeccion(cliente)) {
