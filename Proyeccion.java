@@ -2,6 +2,7 @@
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Proyeccion {
 
@@ -118,6 +119,29 @@ public class Proyeccion {
         return registrado;
     }
 
+    public ArrayList<Boolean> registrarAsistenteEnButaca(Cliente cliente, Butaca butaca) {
+
+        ArrayList<Boolean> resultado = new ArrayList<>(Arrays.asList(false, false, false));
+
+        // [0] → True si registro correcto
+        // [1] → True si cliente NO está en la proyección
+        // [2] → True si butaca libre
+        if (!clienteEnProyeccion(cliente)) {
+            resultado.set(1, true);
+        }
+
+        if (butaca.estaLibre()) {
+            resultado.set(2, true);
+        }
+
+        if (resultado.get(1) && resultado.get(2)) {
+            butaca.ocuparButaca(cliente);
+            resultado.set(0, true);
+        }
+
+        return resultado;
+    }
+
     public boolean finalizada() {
         LocalDateTime ahora = LocalDateTime.now();
         boolean finalizada = false;
@@ -156,7 +180,7 @@ public class Proyeccion {
         boolean estaRegistrado = false;
         for (int i = 0; i < butacas.length && !estaRegistrado; i++) {
             for (int j = 0; j < butacas[i].length && !estaRegistrado; j++) {
-                if (butacas[i][j].getCliente() != null && butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
+                if (butacas[i][j].getCliente() != null && !butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
                     estaRegistrado = true;
                 }
             }
@@ -186,6 +210,7 @@ public class Proyeccion {
         for (int i = 0; i < butacas.length && proyeccionCompleta; i++) {
             for (int j = 0; j < butacas[i].length && proyeccionCompleta; j++) {
                 Butaca butacaActual = butacas[i][j];
+
                 if (butacaActual.estaLibre()) {
                     proyeccionCompleta = false;
                 }
@@ -205,5 +230,21 @@ public class Proyeccion {
             }
         }
         return vacia;
+    }
+
+    public Butaca buscarButacaCodigo(String codigo) {
+        Butaca butaca = null;
+        boolean butacaEncontrada = false;
+
+        for (int i = 0; i < butacas.length && !butacaEncontrada; i++) {
+            for (int j = 0; j < butacas[i].length && !butacaEncontrada; j++) {
+
+                if (butacas[i][j].getCodigo().equalsIgnoreCase(codigo)) {
+                    butacaEncontrada = true;
+                    butaca = butacas[i][j];
+                }
+            }
+        }
+        return butaca;
     }
 }
