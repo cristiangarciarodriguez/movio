@@ -150,6 +150,7 @@ public class Proyeccion {
         Butaca butacaCliente = buscarButacaCliente(cliente);
         if (butacaCliente != null) {
             butacaCliente.liberarButaca();
+            cancelado = true;
         }
         return cancelado;
     }
@@ -162,7 +163,10 @@ public class Proyeccion {
             for (Butaca[] fila : butacas) {
                 for (Butaca butaca : fila) {
                     if (!butaca.estaLibre()) {
-                        listaAsistentes += " - " + butaca.getCliente().getNombre() + " " + butaca.getCliente().getApellido() + "\n";
+                        listaAsistentes += " - " + butaca.getCliente().getNombre()
+                                + " " + butaca.getCliente().getApellido()
+                                + " (" + butaca.getCliente().getDni() + ")"
+                                + "\n";
                     }
                 }
             }
