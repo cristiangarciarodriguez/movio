@@ -72,5 +72,4 @@ public class Cliente {
                 + " | Entrada nº: " + numeroEntrada
                 + " | Tipo: " + tipoEntrada;
     }
-
 }

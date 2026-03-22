@@ -63,9 +63,11 @@ public class Sala {
 
     public boolean contieneProyeccion(Proyeccion proyeccionBuscada) {
         boolean existe = false;
-        for (Proyeccion proyeccion : proyecciones) {
-            if (proyeccionBuscada.getCodigo().equalsIgnoreCase(proyeccion.getCodigo())) {
-                existe = true;
+        if (proyeccionBuscada != null) {
+            for (Proyeccion proyeccion : proyecciones) {
+                if (proyeccionBuscada.getCodigo().equalsIgnoreCase(proyeccion.getCodigo())) {
+                    existe = true;
+                }
             }
         }
         return existe;
