@@ -160,9 +160,9 @@ public class Main {
         cine1.agregarPelicula(peli4);
 
         // ======== Salas ========== //
-        Sala sala1 = new Sala(120);
-        Sala sala2 = new Sala(100);
-        Sala sala3 = new Sala(150);
+        Sala sala1 = new Sala();
+        Sala sala2 = new Sala();
+        Sala sala3 = new Sala();
 
         cine1.agregarSala(sala1);
         cine1.agregarSala(sala2);
@@ -194,6 +194,7 @@ public class Main {
         cine1.registrarCliente(cliente4);
 
         proyeccion6.registrarAsistente(cliente4);
+        System.out.println(proyeccion6.visualizarButacas());
 
         // Pruebas iniciales
         // System.out.println(peli1);
@@ -291,15 +292,14 @@ public class Main {
                             System.err.println(" Cine no encontrado");
                         }
 
-                        // 2. Consultar disponibilidad de una sala
                     } else if (opcionElegidaSubmenu == 2) {
+                        // 2. Consultar disponibilidad de una sala
+
                         // cineEncontrado = pedirCine("Introduce el nombre del cine", scanner);
                         cineEncontrado = cine1;
 
                         if (cineEncontrado != null) {
-                            // salaEncontrada = pedirSala("Introduce el código de sala para ver su disponibilidad", cineEncontrado, scanner);
-
-                            salaEncontrada = pedirSala("Introduce el código de sala para ver su disponibilidad", cine1, scanner);
+                            salaEncontrada = pedirSala("Introduce el código de sala para ver su disponibilidad", cineEncontrado, scanner);
 
                             if (salaEncontrada != null) {
                                 if (salaEncontrada.estaDisponible()) {
@@ -313,8 +313,9 @@ public class Main {
                         } else {
                             System.err.println(" Cine no encontrado");
                         }
-                        // 3. Programar pelicula en una sala
                     } else if (opcionElegidaSubmenu == 3) {
+                        // 3. Programar pelicula en una sala
+
                         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
                         LocalDateTime fechaInicio = null;
                         boolean valido = false;
@@ -323,10 +324,10 @@ public class Main {
                         cineEncontrado = cine1;
 
                         if (cineEncontrado != null) {
-                            System.out.println("Introduce el codigo de la pelicula a programar");
-                            codigoBuscar = scanner.nextLine();
-                            //Busco pelicula
-                            peliculaEncontrada = cineEncontrado.buscarPeliculaCodigo(codigoBuscar);
+
+                            //Pido película y valido
+                            peliculaEncontrada = pedirPelicula("Introduce el código de la pelicula a programar", cineEncontrado, scanner);
+
                             if (peliculaEncontrada != null) {
                                 do {
                                     System.out.println("Introduce fecha y hora (dd-MM-yyyy HH:mm): ");
@@ -338,12 +339,14 @@ public class Main {
                                         System.out.println("Formato incorrecto. Introdúcelo de nuevo");
                                     }
                                 } while (!valido);
-                                salaEncontrada = pedirSala("Introduce el codigo de la sala donde añadir la proyeccion", cineEncontrado, scanner);
+
+                                //Pido la sala y valido
+                                salaEncontrada = pedirSala("Introduce el código de la sala donde añadir la proyeccion", cineEncontrado, scanner);
 
                                 if (salaEncontrada != null) {
                                     resultados = cineEncontrado.programarPeliculaEnSala(peliculaEncontrada, fechaInicio, salaEncontrada);
                                     if (resultados.get(0)) {
-                                        System.out.println("Proyeccion añadida con exito");
+                                        System.out.println("Proyección añadida con éxito");
                                     } else {
                                         if (!resultados.get(1)) {
                                             System.err.println("Error, la proyección se solapa con otras existentes");
@@ -357,24 +360,26 @@ public class Main {
                                     System.err.println("Sala no encontrada en Cine " + cineEncontrado.getNombre());
                                 }
                             } else {
-                                System.err.println("Pelicula no encontrada en Cine " + cineEncontrado.getNombre());
+                                System.err.println("Película no encontrada en Cine " + cineEncontrado.getNombre());
                             }
                         } else {
                             System.err.println(" Cine no encontrado");
                         }
 
-                        // 4. Cancelar proyección
                     } else if (opcionElegidaSubmenu == 4) {
+                        // 4. Cancelar proyección
+
                         // cineEncontrado = pedirCine("Introduce el nombre del cine donde deseas Programar películas", scanner);
                         cineEncontrado = cine1;
                         if (cineEncontrado != null) {
-                            System.out.println("Introduce el codigo de la proyeccion que deseas cancelar");
-                            codigoBuscar = scanner.nextLine();
-                            resultados = cine1.cancelarProyeccionCodigo(codigoBuscar);
+                            proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección que deseas cancelar", cineEncontrado, scanner);
+                            
+                            resultados = cine1.cancelarProyeccion(proyeccionEncontrada);
+
                             if (resultados.get(0)) {
-                                System.out.println(" Proyeccion con código " + codigoBuscar + ": Cancelada");
+                                System.out.println(" Proyección con código " + proyeccionEncontrada.getCodigo() + ": Cancelada");
                             } else {
-                                System.err.println("Proyeccion no cancelada por el siguiente motivo:");
+                                System.err.println("Proyección no cancelada por el siguiente motivo:");
                                 if (!resultados.get(1)) {
                                     System.err.println("  - Proyección no disponible en cine " + cineEncontrado.getNombre());
                                 }
@@ -440,8 +445,9 @@ public class Main {
                                 } else {
                                     if (!resultados.get(1)) {
                                         System.err.println("El cliente ya estaba registrado en la proyeccion");
-                                    }
-                                    if (!resultados.get(2)) {
+                                    } else if (!resultados.get(3)) {
+                                        System.err.println("Aforo completo");
+                                    } else if (!resultados.get(2)) {
                                         System.err.println("La butaca está ocupada");
                                     }
                                 }
