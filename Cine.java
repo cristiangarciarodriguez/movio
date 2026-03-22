@@ -324,15 +324,16 @@ public class Cine {
     // Posicion [3] --> false si el cliente no exite.
     // Posicion [4] --> false si la proyeccion no existe.
     public ArrayList<Boolean> cancelarAsistencia(Cliente cliente, Proyeccion proyeccion) {
-        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(true, true, true, true));
+        ArrayList<Boolean> resultadosCancelacion = new ArrayList<>(Arrays.asList(false, true, true, true, true));
 
         if (cliente != null && proyeccion != null) {
             //Si la proyeccion tiene al cliente y no ha finalizado cancelo la asistencia
+
             if (proyeccion.clienteEnProyeccion(cliente) && !proyeccion.finalizada()) {
                 proyeccion.cancelarAsistente(cliente);
+                resultadosCancelacion.set(0, true);
             } else {
-                resultadosCancelacion.set(0, false);
-                if (proyeccion.clienteEnProyeccion(cliente)) {
+                if (!proyeccion.clienteEnProyeccion(cliente)) {
                     resultadosCancelacion.set(1, false);
                 }
                 if (proyeccion.finalizada()) {
