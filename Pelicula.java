@@ -89,6 +89,7 @@ public class Pelicula {
                 + "--------------------";
     }
 
+    // ========== MÉTODOS ========== //
     public String detallePelicula() {
         return "Título: " + titulo + "\n"
                 + "Duración: " + duracion + " minutos\n"

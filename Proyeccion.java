@@ -7,8 +7,8 @@ import java.util.Arrays;
 public class Proyeccion {
 
     private static int contadorProyecciones = 1;
-    private final int FILAS = 10;
-    private final int COLUMNAS = 20;
+    public static final int FILAS = 10;
+    public static final int COLUMNAS = 20;
 
     private String codigo;
     private Pelicula pelicula;
@@ -138,7 +138,6 @@ public class Proyeccion {
                 }
             }
         }
-
         return resultado;
     }
 
@@ -168,7 +167,7 @@ public class Proyeccion {
             for (Butaca[] fila : butacas) {
                 for (Butaca butaca : fila) {
                     if (!butaca.estaLibre()) {
-                        listaAsistentes += " - " + butaca.getCliente().getNombre() + " " + butaca.getCliente().getApellido();
+                        listaAsistentes += " - " + butaca.getCliente().getNombre() + " " + butaca.getCliente().getApellido() + "\n";
                     }
                 }
             }
@@ -180,7 +179,7 @@ public class Proyeccion {
         boolean estaRegistrado = false;
         for (int i = 0; i < butacas.length && !estaRegistrado; i++) {
             for (int j = 0; j < butacas[i].length && !estaRegistrado; j++) {
-                if (butacas[i][j].getCliente() != null && !butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
+                if (butacas[i][j].getCliente() != null && butacas[i][j].getCliente().getDni().equalsIgnoreCase(cliente.getDni())) {
                     estaRegistrado = true;
                 }
             }
@@ -272,5 +271,19 @@ public class Proyeccion {
             matriz += "\n\n";
         }
         return matriz;
+    }
+
+    public int contarAsistentes() {
+        int numeroAsistentes = 0;
+        if (!estaVacia()) {
+            for (Butaca[] fila : butacas) {
+                for (Butaca butaca : fila) {
+                    if (!butaca.estaLibre()) {
+                        numeroAsistentes++;
+                    }
+                }
+            }
+        }
+        return numeroAsistentes;
     }
 }
