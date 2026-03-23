@@ -39,10 +39,12 @@ public class Proyeccion {
     }
 
     private void inicializarButacas() {
+        char letra;
+        String codigoButaca;
         for (int i = 0; i < this.FILAS; i++) {
             for (int j = 0; j < this.COLUMNAS; j++) {
-                char letra = (char) ('A' + j);
-                String codigoButaca = (i + 1 + "" + letra);
+                letra = (char) ('A' + j);
+                codigoButaca = (i + 1 + "" + letra);
                 this.butacas[i][j] = new Butaca(codigoButaca);
             }
         }
