@@ -115,6 +115,7 @@ public class Main {
     }
 
     private static Butaca pedirButaca(String mensaje, Proyeccion proyeccion, Scanner sc) {
+        System.out.println(proyeccion.visualizarButacas());
         imprimirMensaje(mensaje);
         String idButaca = sc.nextLine();
         Butaca butacaBuscada = proyeccion.buscarButacaCodigo(idButaca);
@@ -427,50 +428,45 @@ public class Main {
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente a registrar", cine1, scanner);
                         proyeccionEncontrada = pedirProyeccion("Introduce el código de la proyección deseada", cine1, scanner);
 
-                        if (proyeccionEncontrada != null
-                                && !proyeccionEncontrada.finalizada()
-                                && !proyeccionEncontrada.aforoCompleto()
-                                && clienteEncontrado != null) {
-                            // Si hay proyeccion, no ha finalizado, el aforo no está completo y el cliente existe, pido la butaca para asiganrlo.
-                            butacaEncontrada = pedirButaca("Introduce el código de la butaca donde registrar al cliente", proyeccionEncontrada, scanner);
+                        if (clienteEncontrado == null) {
+                            System.err.println("Cliente no encontrado");
+                        } else if (proyeccionEncontrada == null) {
+                            System.err.println("Proyección no encontrada");
+                        } else if (proyeccionEncontrada.finalizada()) {
+                            System.err.println("La proyección ya ha finalizado");
+                        } else if (proyeccionEncontrada.aforoCompleto()) {
+                            System.err.println("Aforo completo, no hay butacas disponibles");
+                        } else {
+                            int opcionButaca;
+                            boolean clienteRegistrado = false;
 
-                            if (butacaEncontrada != null) {
-                                resultados = proyeccionEncontrada.registrarAsistenteEnButaca(clienteEncontrado, butacaEncontrada);
+                            do {
+                                opcionButaca = leerOpcionMenu("1. Elegir butaca\n2. Salir", 1, 2, scanner);
 
-                                if (resultados.get(0)) {
-                                    //Si registro al cliente, muestro mensaje de éxito
-                                    System.out.println("Cliente: " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido() + " registrado con éxito");
-                                } else {
-// Gestión y información de todos los errores posibles en esta opción del menú
-                                    if (!resultados.get(1)) {
-                                        System.err.println("El cliente ya estaba registrado en la proyeccion");
-                                    } else if (!resultados.get(3)) {
-                                        System.err.println("Aforo completo");
-                                    } else if (!resultados.get(2)) {
-                                        System.err.println("La butaca está ocupada");
+                                if (opcionButaca == 1) {
+                                    butacaEncontrada = pedirButaca("Introduce el código de la butaca donde registrar al cliente", proyeccionEncontrada, scanner);
+
+                                    if (butacaEncontrada != null) {
+                                        resultados = proyeccionEncontrada.registrarAsistenteEnButaca(clienteEncontrado, butacaEncontrada);
+
+                                        if (resultados.get(0)) {
+                                            System.out.println("Cliente: " + clienteEncontrado.getNombre() + " "
+                                                    + clienteEncontrado.getApellido() + " registrado con éxito");
+                                            clienteRegistrado = true;
+                                        } else if (!resultados.get(1)) {
+                                            System.err.println("El cliente ya estaba registrado en la proyección");
+                                        } else if (!resultados.get(3)) {
+                                            System.err.println("Aforo completo");
+                                        } else if (!resultados.get(2)) {
+                                            System.err.println("La butaca está ocupada");
+                                        }
+                                    } else {
+                                        System.err.println("Butaca no encontrada");
                                     }
                                 }
-                            } else {
-                                if (butacaEncontrada == null) {
-                                    System.err.println("Butaca no encontrada");
-                                }
-                            }
-                        } else {
-                            if (clienteEncontrado == null) {
-                                System.err.println("Cliente no encontrado");
-                            }
-                            if (proyeccionEncontrada == null) {
-                                System.err.println("Proyección no encontrada");
-                            } else {
-                                if (proyeccionEncontrada.finalizada()) {
-                                    System.err.println("La proyección ya ha finalizado");
-                                }
-                                if (proyeccionEncontrada.aforoCompleto()) {
-                                    System.err.println("Aforo completo, no hay butacas disponibles");
-                                }
-                            }
-                        }
 
+                            } while (!clienteRegistrado && opcionButaca != 2);
+                        }
                     } else if (opcionElegidaSubmenu == 2) {
                         // 2. Cancelar asistencia
 
