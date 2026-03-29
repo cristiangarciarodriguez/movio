@@ -517,9 +517,12 @@ public class Main {
                     } else if (opcionElegidaSubmenu == 4) {
                         // 4. Ver número total de asistentes
                         proyeccionEncontrada = pedirProyeccion("Introduce al proyección para mostrar el total de asistentes", cine1, scanner);
-                        System.out.println(proyeccionEncontrada.visualizarButacas());
-                        System.out.println("Número total de asistentes: " + proyeccionEncontrada.contarAsistentes() + " personas");
-
+                        if (proyeccionEncontrada != null) {
+                            System.out.println(proyeccionEncontrada.visualizarButacas());
+                            System.out.println("Número total de asistentes: " + proyeccionEncontrada.contarAsistentes() + " personas");
+                        } else {
+                            System.err.println("La proyección no existe");
+                        }
                     } else if (opcionElegidaSubmenu == 5) {
                         // 5. Registrar un cliente nuevo
                         nuevoCliente = crearNuevoCliente(scanner);
