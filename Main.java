@@ -91,7 +91,7 @@ public class Main {
     }
 
     public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner sc) {
-        System.out.println(cine.listarPeliculas());
+        imprimirMensaje(cine.listarPeliculas());
         imprimirMensaje(mensaje);
         String codigoPelicula = sc.nextLine();
         Pelicula peliculaBuscada = cine.buscarPeliculaCodigo(codigoPelicula);
@@ -99,7 +99,7 @@ public class Main {
     }
 
     public static Proyeccion pedirProyeccion(String mensaje, Cine cine, Scanner sc) {
-        System.out.println(cine.listarProyecciones());
+        imprimirMensaje(cine.listarProyecciones());
         imprimirMensaje(mensaje);
         String codigoProyeccion = sc.nextLine();
         Proyeccion proyeccionBuscada = cine.buscarProyeccion(codigoProyeccion);
@@ -107,15 +107,18 @@ public class Main {
     }
 
     public static Proyeccion pedirProyeccionDeCliente(String mensaje, Cine cine, Scanner sc, Cliente cliente) {
-        System.out.println(cine.listarProyeccionesCliente(cliente));
-        imprimirMensaje(mensaje);
-        String codigoProyeccion = sc.nextLine();
-        Proyeccion proyeccionBuscada = cine.buscarProyeccion(codigoProyeccion);
+        Proyeccion proyeccionBuscada = null;
+        if (cliente != null) {
+            imprimirMensaje(cine.listarProyeccionesCliente(cliente));
+            imprimirMensaje(mensaje);
+            String codigoProyeccion = sc.nextLine();
+            proyeccionBuscada = cine.buscarProyeccion(codigoProyeccion);
+        }
         return proyeccionBuscada;
     }
 
     private static Cliente pedirDniCliente(String mensaje, Cine cine, Scanner sc) {
-        System.out.println(cine.listarClientes());
+        imprimirMensaje(cine.listarClientes());
         imprimirMensaje(mensaje);
         String dniCliente = sc.nextLine();
         Cliente clienteBuscado = cine.buscarClienteDni(dniCliente);
@@ -123,7 +126,7 @@ public class Main {
     }
 
     private static Butaca pedirButaca(String mensaje, Proyeccion proyeccion, Scanner sc) {
-        System.out.println(proyeccion.visualizarButacas());
+        imprimirMensaje(proyeccion.visualizarButacas());
         imprimirMensaje(mensaje);
         String idButaca = sc.nextLine();
         Butaca butacaBuscada = proyeccion.buscarButacaCodigo(idButaca);
@@ -480,24 +483,26 @@ public class Main {
                         // 2. Cancelar asistencia
 
                         clienteEncontrado = pedirDniCliente("Introduce el DNI del cliente", cine1, scanner);
-                        proyeccionEncontrada = pedirProyeccionDeCliente("Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner, clienteEncontrado);
-                        resultados = cine1.cancelarAsistencia(clienteEncontrado, proyeccionEncontrada);
 
-                        if (resultados.get(0)) {
-                            System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " " + clienteEncontrado.getApellido()
-                                    + " en la proyección " + proyeccionEncontrada);
+                        if (clienteEncontrado == null) {
+                            System.err.println("El cliente no existe");
                         } else {
-                            if (!resultados.get(1)) {
-                                System.err.println("El cliente no está en la proyección");
-                            }
-                            if (!resultados.get(2)) {
-                                System.err.println("La proyección ha finalizado");
-                            }
-                            if (!resultados.get(3)) {
-                                System.err.println("El cliente no existe");
-                            }
-                            if (!resultados.get(4)) {
-                                System.err.println("La proyección no exite");
+                            proyeccionEncontrada = pedirProyeccionDeCliente(
+                                    "Introduce el codigo de la proyección donde desea cancelar la asistencia", cine1, scanner, clienteEncontrado);
+
+                            resultados = cine1.cancelarAsistencia(clienteEncontrado, proyeccionEncontrada);
+
+                            if (resultados.get(0)) {
+                                System.out.println("Asistencia cancelada para " + clienteEncontrado.getNombre() + " "
+                                        + clienteEncontrado.getApellido() + " en la proyección " + proyeccionEncontrada.getCodigo());
+                            } else {
+                                if (!resultados.get(4)) {
+                                    System.err.println("La proyección no existe");
+                                } else if (!resultados.get(1)) {
+                                    System.err.println("El cliente no está en la proyección");
+                                } else if (!resultados.get(2)) {
+                                    System.err.println("La proyección ha finalizado");
+                                }
                             }
                         }
                     } else if (opcionElegidaSubmenu == 3) {
