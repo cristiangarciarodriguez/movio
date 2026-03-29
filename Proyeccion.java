@@ -1,6 +1,4 @@
 
-
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -17,6 +15,7 @@ import java.util.Arrays;
  *
  * Además, cada proyección cuenta con una matriz de butacas que permite
  * registrar clientes, consultar aforo y mostrar la ocupación de la sala.
+ *
  * @author Cristian
  * @since 1.0
  * @version 1.0
@@ -39,7 +38,8 @@ public class Proyeccion {
     private LocalDateTime fin;
 
     /**
-     * Crea una nueva proyección para una película en una fecha y hora determinadas.
+     * Crea una nueva proyección para una película en una fecha y hora
+     * determinadas.
      *
      * Al crear la proyección se genera automáticamente un código, se calcula la
      * hora de fin y se inicializa la matriz de butacas.
@@ -83,7 +83,10 @@ public class Proyeccion {
     }
 
     public void setPelicula(Pelicula pelicula) {
-        this.pelicula = pelicula;
+        if (pelicula != null) {
+            this.pelicula = pelicula;
+            calcularHoraFin();
+        }
     }
 
     public LocalDateTime getInicio() {
@@ -121,8 +124,8 @@ public class Proyeccion {
     /**
      * Calcula la hora de fin de la proyección.
      *
-     * La hora de fin se obtiene sumando la duración de la película
-     * a la hora de inicio.
+     * La hora de fin se obtiene sumando la duración de la película a la hora de
+     * inicio.
      */
     private void calcularHoraFin() {
         fin = inicio.plusMinutes(pelicula.getDuracion());
@@ -185,20 +188,19 @@ public class Proyeccion {
     }
 
     /**
-    * Registra un cliente en una butaca concreta.
-    *
-    * Antes de hacerlo se comprueba que el cliente no esté ya en la proyección,
-    * que el aforo no esté completo y que la butaca esté libre.
-    *
-    * @param cliente cliente que se quiere registrar
-    * @param butaca butaca en la que se quiere sentar al cliente
-    * @return lista de booleanos con el resultado de la operación:
-    *
-    * [0] true si el registro se ha realizado correctamente
-    * [1] true si el cliente no estaba ya en la proyección
-    * [2] true si la butaca estaba libre
-    * [3] true si el aforo no estaba completo
-    */
+     * Registra un cliente en una butaca concreta.
+     *
+     * Antes de hacerlo se comprueba que el cliente no esté ya en la proyección,
+     * que el aforo no esté completo y que la butaca esté libre.
+     *
+     * @param cliente cliente que se quiere registrar
+     * @param butaca butaca en la que se quiere sentar al cliente
+     * @return lista de booleanos con el resultado de la operación:
+     *
+     * [0] true si el registro se ha realizado correctamente [1] true si el
+     * cliente no estaba ya en la proyección [2] true si la butaca estaba libre
+     * [3] true si el aforo no estaba completo
+     */
     public ArrayList<Boolean> registrarAsistenteEnButaca(Cliente cliente, Butaca butaca) {
 
         ArrayList<Boolean> resultado = new ArrayList<>(Arrays.asList(false, false, false, false));
@@ -220,8 +222,7 @@ public class Proyeccion {
     /**
      * Comprueba si la proyección ya ha finalizado.
      *
-     * Para ello se compara la hora actual con la hora de fin
-     * de la proyección.
+     * Para ello se compara la hora actual con la hora de fin de la proyección.
      *
      * @return true si la proyección ya ha terminado
      */
@@ -286,10 +287,14 @@ public class Proyeccion {
      */
     public boolean clienteEnProyeccion(Cliente cliente) {
         boolean estaRegistrado = false;
-        for (int i = 0; i < butacas.length && !estaRegistrado; i++) {
-            for (int j = 0; j < butacas[i].length && !estaRegistrado; j++) {
-                if (butacas[i][j].getCliente() != null && butacas[i][j].getCliente().getDNI().equalsIgnoreCase(cliente.getDNI())) {
-                    estaRegistrado = true;
+        Cliente clienteComparado;
+        if (cliente != null) {
+            for (int i = 0; i < butacas.length && !estaRegistrado; i++) {
+                for (int j = 0; j < butacas[i].length && !estaRegistrado; j++) {
+                    clienteComparado = butacas[i][j].getCliente();
+                    if (clienteComparado != null && clienteComparado.getDNI().equalsIgnoreCase(cliente.getDNI())) {
+                        estaRegistrado = true;
+                    }
                 }
             }
         }
