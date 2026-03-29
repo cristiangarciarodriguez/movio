@@ -1,11 +1,10 @@
 
-
 /**
  * Esta clase representa una butaca dentro de una sala.
  *
  * Cada butaca tiene un código que la identifica y puede estar libre
- * u ocupada. Cuando está ocupada, también guarda el {@link Cliente}
- * al que pertenece.
+ * u ocupada. Cuando está ocupada, también guarda el {@link Cliente} al que
+ * pertenece.
  *
  * @author Cristian
  * @since 1.0
@@ -53,12 +52,12 @@ public class Butaca {
      * Solo se puede ocupar si la butaca estaba libre.
      *
      * @param espectador cliente que va a ocupar la butaca
-     * @return true si la butaca se ha ocupado correctamente,
-     *         false si ya estaba ocupada
+     * @return true si la butaca se ha ocupado correctamente, false si ya estaba
+     * ocupada
      */
     public boolean ocuparButaca(Cliente espectador) {
         boolean espectadorRegistrado = false;
-        if (libre) {
+        if (espectador != null && libre) {
             this.cliente = espectador;
             libre = false;
             espectadorRegistrado = true;
@@ -69,8 +68,8 @@ public class Butaca {
     /**
      * Libera la butaca y elimina el cliente asociado.
      *
-     * @return true si la butaca se ha liberado correctamente,
-     *         false si ya estaba libre
+     * @return true si la butaca se ha liberado correctamente, false si ya
+     * estaba libre
      */
     public boolean liberarButaca() {
         boolean liberada = false;
