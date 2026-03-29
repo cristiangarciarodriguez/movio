@@ -1,15 +1,40 @@
 
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ * Esta clase representa una sala dentro de un cine.
+ *
+ * Cada sala tiene un código único y una lista de {@link Proyeccion}
+ * programadas.
+ *
+ * La capacidad máxima de la sala no se guarda como atributo, sino que
+ * se calcula automáticamente a partir del número de filas y columnas
+ * definidas en {@link Proyeccion}.
+ *
+ * La sala se encarga de gestionar las proyecciones que se realizan en ella
+ * y de comprobar si está libre o si hay alguna en curso.
+ * @author Cristian
+ * @since 1.0
+ * @version 1.0
+ * @see Cine
+ * @see Proyeccion
+ */
 public class Sala {
 
+    /**
+     * Contador utilizado para generar códigos únicos de sala.
+     */
     private static int contadorSalas = 1;
 
     private String codigo;
     private ArrayList<Proyeccion> proyecciones = new ArrayList<>();
 
+    /**
+     * Crea una nueva sala y genera automáticamente su código.
+     */
     public Sala() {
         generarCodigo();
     }
@@ -18,6 +43,12 @@ public class Sala {
         return codigo;
     }
 
+    /**
+     * Genera automáticamente el código de la sala.
+     *
+     * El código se crea con el prefijo {@code SL-} seguido de un número
+     * que aumenta cada vez que se crea una nueva sala.
+     */
     private void generarCodigo() {
         this.codigo = "SL-" + contadorSalas;
         contadorSalas++;
@@ -27,6 +58,14 @@ public class Sala {
         return proyecciones;
     }
 
+    /**
+     * Calcula la capacidad máxima de la sala.
+     *
+     * La capacidad se obtiene a partir del número de filas y columnas
+     * definidas en {@link Proyeccion}.
+     *
+     * @return capacidad máxima de la sala
+     */
     public int getCapacidadMaxima() {
         return Proyeccion.FILAS * Proyeccion.COLUMNAS;
     }
@@ -37,7 +76,6 @@ public class Sala {
 
     @Override
     public String toString() {
-
         return "\n===== SALA " + codigo + " =====\n"
                 + "Capacidad máxima: " + getCapacidadMaxima() + "\n"
                 + "Proyecciones: " + proyecciones + "\n"
@@ -45,11 +83,12 @@ public class Sala {
     }
 
     // ========== MÉTODOS ========== //
+
     /**
-     * Metodo que permite buscar una proyeccion por su codigo dentro de una sala
+     * Busca una proyección dentro de la sala a partir de su código.
      *
-     * @param codigo Codigo de la proyeccion a buscar
-     * @return Devuelve la proyeccion encontrada o null si no se ha encontrado
+     * @param codigo código de la proyección a buscar
+     * @return la proyección encontrada o null si no existe
      */
     public Proyeccion buscarProyeccionCodigo(String codigo) {
         Proyeccion encontrada = null;
@@ -61,6 +100,12 @@ public class Sala {
         return encontrada;
     }
 
+    /**
+     * Comprueba si una proyección ya está incluida en la sala.
+     *
+     * @param proyeccionBuscada proyección que se quiere comprobar
+     * @return true si la proyección ya está en la sala, false si no
+     */
     public boolean contieneProyeccion(Proyeccion proyeccionBuscada) {
         boolean existe = false;
         if (proyeccionBuscada != null) {
@@ -74,20 +119,16 @@ public class Sala {
     }
 
     /**
-     * Método que permite añadir una proyeccion a una sala
+     * Método que permite añadir una proyección a la sala.
      *
-     * @param proyeccion Proyeccion a añadir
-     *
-     * @return Devuelve un array de booleanos para saber si se ha añadido la
-     * proyeccion a la sala o si por el contrario no se ha podido, indicar el
-     * motivo. [0] --> Se puede añadir proyeccion. [1] --> No se puede porque se
-     * solapan horas. [2] --> No se puede porque la proyeccion ya está en la
-     * sala
+     * @param proyeccion proyección a añadir
+     * @return lista de booleanos que indica el resultado de la operación:
+     * Para cada posición del array:
+     * [0] true si la proyección se ha añadido correctamente
+     * [1] true si no se solapan los horarios
+     * [2] true si la proyección no estaba repetida
+     * [3] true si el aforo de la sala no se ha superado
      */
-    // [0] --> True si la proyección se ha añadido correctamente
-    // [1] --> True si no se solapan las horas
-    // [2] --> True si la proyeccion no esta repetida
-    // [3] --> True si el aforo de la sala no se ha superado.
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
         ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false, false));
         boolean noSeSolapa = true;
@@ -114,20 +155,20 @@ public class Sala {
     }
 
     /**
-     * Método que permite buscar y cancelar una proyeccion
+     * Elimina una proyección de la sala.
      *
-     * @param codigo Codigo de la proyeccion que se desea cancelar
-     * @return Devuelve true si se ha cancelado(eliminado) o false si no.
+     * @param proyeccion proyección que se quiere eliminar
+     * @return true si se ha eliminado, false si no
      */
     public boolean eliminarProyeccion(Proyeccion proyeccion) {
         return proyecciones.remove(proyeccion);
     }
 
     /**
-     * Metodo que comprueba si hay alguna proyeccion en curso en este mismo
-     * momento
+     * Busca si hay alguna proyección que esté en curso en este momento.
      *
-     * @return Devuleve la proyeccion que esta en curso actualmente
+     * @return la proyección que está en curso actualmente o {@code null}
+     * si no hay ninguna
      */
     public Proyeccion buscarProyeccionEnCurso() {
         Proyeccion proyeccionEnCurso = null;
@@ -141,15 +182,15 @@ public class Sala {
     }
 
     /**
-     * Metodo que comprueba si hay alguna proyeccion en curso en este mismo
-     * momento
+     * Comprueba si la sala está libre en este momento.
      *
-     * @return Devuleve disponible = true si la sala esta libre a esa hora o
-     * disponible = false si esta ocupada
+     * @return true si la sala está disponible o false si hay
+     * una proyección en curso
      */
     public boolean estaDisponible() {
         LocalDateTime ahora = LocalDateTime.now();
         boolean disponible = true;
+
         if (!proyecciones.isEmpty()) {
             for (Proyeccion proyeccion : proyecciones) {
                 if (ahora.isAfter(proyeccion.getInicio()) && ahora.isBefore(proyeccion.getFin())) {
