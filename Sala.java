@@ -1,5 +1,4 @@
 
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,12 +9,13 @@ import java.util.Arrays;
  * Cada sala tiene un código único y una lista de {@link Proyeccion}
  * programadas.
  *
- * La capacidad máxima de la sala no se guarda como atributo, sino que
- * se calcula automáticamente a partir del número de filas y columnas
- * definidas en {@link Proyeccion}.
+ * La capacidad máxima de la sala no se guarda como atributo, sino que se
+ * calcula automáticamente a partir del número de filas y columnas definidas en
+ * {@link Proyeccion}.
  *
- * La sala se encarga de gestionar las proyecciones que se realizan en ella
- * y de comprobar si está libre o si hay alguna en curso.
+ * La sala se encarga de gestionar las proyecciones que se realizan en ella y de
+ * comprobar si está libre o si hay alguna en curso.
+ *
  * @author Cristian
  * @since 1.0
  * @version 1.0
@@ -28,7 +28,8 @@ public class Sala {
      * Contador utilizado para generar códigos únicos de sala.
      */
     private static int contadorSalas = 1;
-
+    // private int filas;
+    // private int columnas;
     private String codigo;
     private ArrayList<Proyeccion> proyecciones = new ArrayList<>();
 
@@ -39,6 +40,12 @@ public class Sala {
         generarCodigo();
     }
 
+    // public Sala(int filas, int columnas) {
+    //     generarCodigo();
+    //     this.filas = filas;
+    //     this.columnas = columnas;
+    // }
+
     public String getCodigo() {
         return codigo;
     }
@@ -46,8 +53,8 @@ public class Sala {
     /**
      * Genera automáticamente el código de la sala.
      *
-     * El código se crea con el prefijo {@code SL-} seguido de un número
-     * que aumenta cada vez que se crea una nueva sala.
+     * El código se crea con el prefijo {@code SL-} seguido de un número que
+     * aumenta cada vez que se crea una nueva sala.
      */
     private void generarCodigo() {
         this.codigo = "SL-" + contadorSalas;
@@ -61,8 +68,8 @@ public class Sala {
     /**
      * Calcula la capacidad máxima de la sala.
      *
-     * La capacidad se obtiene a partir del número de filas y columnas
-     * definidas en {@link Proyeccion}.
+     * La capacidad se obtiene a partir del número de filas y columnas definidas
+     * en {@link Proyeccion}.
      *
      * @return capacidad máxima de la sala
      */
@@ -83,7 +90,6 @@ public class Sala {
     }
 
     // ========== MÉTODOS ========== //
-
     /**
      * Busca una proyección dentro de la sala a partir de su código.
      *
@@ -122,12 +128,11 @@ public class Sala {
      * Método que permite añadir una proyección a la sala.
      *
      * @param proyeccion proyección a añadir
-     * @return lista de booleanos que indica el resultado de la operación:
-     * Para cada posición del array:
-     * [0] true si la proyección se ha añadido correctamente
-     * [1] true si no se solapan los horarios
-     * [2] true si la proyección no estaba repetida
-     * [3] true si el aforo de la sala no se ha superado
+     * @return lista de booleanos que indica el resultado de la operación: Para
+     * cada posición del array: [0] true si la proyección se ha añadido
+     * correctamente [1] true si no se solapan los horarios [2] true si la
+     * proyección no estaba repetida [3] true si el aforo de la sala no se ha
+     * superado
      */
     public ArrayList<Boolean> aniadirProyeccion(Proyeccion proyeccion) {
         ArrayList<Boolean> controlErrores = new ArrayList<>(Arrays.asList(false, false, false, false));
@@ -167,8 +172,8 @@ public class Sala {
     /**
      * Busca si hay alguna proyección que esté en curso en este momento.
      *
-     * @return la proyección que está en curso actualmente o {@code null}
-     * si no hay ninguna
+     * @return la proyección que está en curso actualmente o {@code null} si no
+     * hay ninguna
      */
     public Proyeccion buscarProyeccionEnCurso() {
         Proyeccion proyeccionEnCurso = null;
@@ -184,8 +189,8 @@ public class Sala {
     /**
      * Comprueba si la sala está libre en este momento.
      *
-     * @return true si la sala está disponible o false si hay
-     * una proyección en curso
+     * @return true si la sala está disponible o false si hay una proyección en
+     * curso
      */
     public boolean estaDisponible() {
         LocalDateTime ahora = LocalDateTime.now();

@@ -197,8 +197,9 @@ public class Proyeccion {
      * @param butaca butaca en la que se quiere sentar al cliente
      * @return lista de booleanos con el resultado de la operación:
      *
-     * [0] true si el registro se ha realizado correctamente [1] true si el
-     * cliente no estaba ya en la proyección [2] true si la butaca estaba libre
+     * [0] true si el registro se ha realizado correctamente 
+     * [1] true si el cliente no estaba ya en la proyección 
+     * [2] true si la butaca estaba libre
      * [3] true si el aforo no estaba completo
      */
     public ArrayList<Boolean> registrarAsistenteEnButaca(Cliente cliente, Butaca butaca) {

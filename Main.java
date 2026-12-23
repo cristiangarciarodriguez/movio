@@ -90,6 +90,19 @@ public class Main {
         return salaBuscada;
     }
 
+    public static Sala pedirSalaMenu(String mensaje, Cine cine, Scanner sc) {
+        ArrayList<Sala> listadoSalas = cine.getSalas();
+        Sala salaBuscada = null;
+        String salasEnumeradas = "";
+        int opcionMenuSala;
+        for (int i = 0; i < listadoSalas.size(); i++) {
+            salasEnumeradas += i + 1 + ".- " + listadoSalas.get(i).getCodigo() + "\n";
+        }
+        opcionMenuSala = leerOpcionMenu("Introduce la sala deseada\n" + salasEnumeradas, 1, listadoSalas.size(), sc);
+        salaBuscada = listadoSalas.get(opcionMenuSala - 1);
+        return salaBuscada;
+    }
+
     public static Pelicula pedirPelicula(String mensaje, Cine cine, Scanner sc) {
         imprimirMensaje(cine.listarPeliculas());
         imprimirMensaje(mensaje);
@@ -304,7 +317,9 @@ public class Main {
                         cineEncontrado = cine1;
 
                         //if (cineEncontrado != null) {
-                        salaEncontrada = pedirSala("Introduce el código de sala para ver su disponibilidad", cineEncontrado, scanner);
+                        //salaEncontrada = pedirSala("Introduce el código de sala para ver su disponibilidad", cineEncontrado, scanner);
+                        salaEncontrada = pedirSalaMenu("Introduce el código de sala para ver su disponibilidad", cineEncontrado, scanner
+                        );
 
                         if (salaEncontrada != null) {
                             if (salaEncontrada.estaDisponible()) {
